@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================
+       SEO: Core — Checkout is private; do NOT index
+  ============================ -->
+  <title>Secure Checkout — Lakme Designers</title>
+  <meta name="description" content="Complete your order securely at Lakme Designers. Pay via UPI, Credit/Debit Card, Net Banking or Cash on Delivery.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.lakmedesigners.in/checkout.html">
+
+  <!-- ============================
+       SEO: Open Graph
+  ============================ -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://www.lakmedesigners.in/checkout.html">
+  <meta property="og:title"       content="Checkout — Lakme Designers">
+  <meta property="og:description" content="Secure checkout — UPI, Cards, Net Banking & COD available.">
+  <meta property="og:site_name"   content="Lakme Designers">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ============================
+       CHECKOUT PAGE STYLES
+    ============================ */
+    :root {
+      --step-active: #c9a76a;
+      --step-done: #8b2635;
+    }
+
+    .checkout-page {
+      min-height: 100vh;
+      background: var(--cream);
+    }
+
+    /* Checkout Topbar */
+    .checkout-topbar {
+      background: var(--deep);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(201,167,106,0.2);
+    }
+
+    .checkout-topbar .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .checkout-topbar .logo span { font-style: italic; color: var(--gold-light); }
+
+    .checkout-secure {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkout-secure::before {
+      content: '🔒';
+      font-size: 13px;
+    }
+
+    /* Progress Steps */
+    .checkout-steps {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 32px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .step.active { color: var(--text); }
+    .step.done   { color: var(--step-done); }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .step.active .step-num {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--deep);
+    }
+
+    .step.done .step-num {
+      border-color: var(--step-done);
+      background: var(--step-done);
+      color: white;
+      font-size: 13px;
+    }
+
+    .step-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Main checkout layout */
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 0;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      align-items: start;
+    }
+
+    /* Left panel – form */
+    .checkout-form-panel {
+      padding-right: 48px;
+    }
+
+    .form-section {
+      margin-bottom: 36px;
+    }
+
+    .form-section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.5px;
+    }
+
+    .form-section-title em { color: var(--accent); font-style: italic; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-row.single { grid-template-columns: 1fr; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1px solid var(--border);
+      padding: 13px 16px;
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: white;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      border-radius: 1px;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,167,106,0.1);
+    }
+
+    .form-group input.error,
+    .form-group select.error {
+      border-color: var(--accent);
+    }
+
+    .form-group .field-error {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      display: none;
+    }
+
+    .form-group.has-error .field-error { display: block; }
+    .form-group.has-error input,
+    .form-group.has-error select  { border-color: var(--accent); }
+
+    .form-group textarea { resize: vertical; min-height: 72px; }
+
+    .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a6355' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+
+    /* Payment Methods */
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+
+    .payment-option:hover { border-color: var(--gold); }
+
+    .payment-option.selected {
+      border-color: var(--gold);
+      background: rgba(201,167,106,0.04);
+    }
+
+    .payment-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .payment-option-label {
+      flex: 1;
+    }
+
+    .payment-option-label strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .payment-option-label span {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+    }
+
+    .payment-option-icon { font-size: 24px; }
+
+    /* UPI detail field */
+    .upi-detail {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--blush);
+      border: 1px solid var(--border);
+    }
+
+    .upi-detail.visible { display: block; }
+
+    .upi-detail label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .upi-detail input {
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .upi-detail input:focus { border-color: var(--gold); }
+
+    /* Place Order Button */
+    .place-order-btn {
+      width: 100%;
+      background: var(--deep);
+      color: var(--gold);
+      border: none;
+      padding: 17px;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-family: 'Jost', sans-serif;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.15s;
+      margin-top: 32px;
+      position: relative;
+    }
+
+    .place-order-btn:hover { background: #2d1f15; }
+    .place-order-btn:active { transform: scale(0.99); }
+    .place-order-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .place-order-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ============================
+       RIGHT PANEL – ORDER SUMMARY
+    ============================ */
+    .order-summary {
+      background: white;
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 24px;
+    }
+
+    .order-summary-header {
+      background: var(--deep);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .order-summary-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .order-summary-count {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .order-summary-items {
+      padding: 20px 24px;
+      max-height: 300px;
+      overflow-y: auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .order-summary-items::-webkit-scrollbar { width: 3px; }
+    .order-summary-items::-webkit-scrollbar-thumb { background: var(--border); }
+
+    .summary-item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-item:last-child { border-bottom: none; }
+
+    .summary-item-emoji {
+      width: 52px;
+      height: 64px;
+      background: linear-gradient(135deg, #f8f0e8, #f0e4d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      border-radius: 1px;
+      position: relative;
+    }
+
+    .summary-item-qty-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--accent);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .summary-item-details { flex: 1; min-width: 0; }
+
+    .summary-item-name {
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 3px;
+    }
+
+    .summary-item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Price breakdown */
+    .price-breakdown {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .price-row.total {
+      padding: 12px 0 0;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .price-row.total span:last-child {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+    }
+
+    .price-row .free-tag {
+      color: #1a7a3c;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .price-row .savings {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Coupon box */
+    .coupon-box {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .coupon-box input {
+      flex: 1;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      outline: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: border-color 0.2s;
+    }
+
+    .coupon-box input:focus { border-color: var(--gold); }
+
+    .coupon-apply-btn {
+      background: var(--gold);
+      color: var(--deep);
+      border: none;
+      padding: 10px 18px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: 'Jost', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .coupon-apply-btn:hover { background: var(--gold-light); }
+
+    .coupon-msg {
+      padding: 0 24px 12px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .coupon-msg.success { color: #1a7a3c; display: block; }
+    .coupon-msg.error   { color: var(--accent); display: block; }
+
+    /* Secure badges strip */
+    .secure-strip {
+      padding: 16px 24px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .secure-badge {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ============================
+       EMPTY CART STATE
+    ============================ */
+    .checkout-empty {
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .checkout-empty-icon { font-size: 64px; margin-bottom: 20px; opacity: 0.5; }
+
+    .checkout-empty h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .checkout-empty p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    /* ============================
+       SUCCESS STATE
+    ============================ */
+    .order-success {
+      display: none;
+      text-align: center;
+      padding: 80px 24px;
+      animation: heroFadeIn 0.6s ease both;
+    }
+
+    .order-success.visible { display: block; }
+
+    .success-check {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #1a7a3c, #25a855);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 28px;
+      animation: successPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    @keyframes successPop {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .order-success h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .order-success h2 em { color: var(--accent); font-style: italic; }
+
+    .order-success p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 460px;
+      margin: 0 auto 12px;
+    }
+
+    .order-id-box {
+      display: inline-block;
+      background: var(--blush);
+      border: 1px solid var(--border);
+      padding: 12px 32px;
+      margin: 20px 0 32px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--text);
+      letter-spacing: 1px;
+    }
+
+    .order-id-box small {
+      display: block;
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .order-success-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-back-home {
+      background: var(--deep);
+      color: var(--gold);
+      padding: 14px 36px;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-family: 'Jost', sans-serif;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn-back-home:hover { background: #2d1f15; }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+      padding: 14px 36px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-family: 'Jost', sans-serif;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .btn-whatsapp:hover { background: #1fbf5a; }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 900px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+        padding: 24px 16px;
+      }
+
+      .checkout-form-panel { padding-right: 0; }
+
+      .order-summary {
+        position: static;
+        margin-top: 32px;
+      }
+
+      .step-label { display: none; }
+      .step { padding: 16px; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .checkout-topbar { padding: 14px 20px; }
+    }
+  </style>
+</head>
+
+<body class="checkout-page">
+
+  <!-- Checkout Topbar -->
+  <header class="checkout-topbar">
+    <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+    <span class="checkout-secure">Secure Checkout</span>
+  </header>
+
+  <!-- Progress Steps -->
+  <div class="checkout-steps">
+    <div class="step active" id="step-bag">
+      <div class="step-num">1</div>
+      <span class="step-label">Bag</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step" id="step-address">
+      <div class="step-num">2</div>
+      <span class="step-label">Delivery</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step" id="step-payment">
+      <div class="step-num">3</div>
+      <span class="step-label">Payment</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step" id="step-confirm">
+      <div class="step-num">4</div>
+      <span class="step-label">Confirmed</span>
+    </div>
+  </div>
+
+  <!-- Empty cart state -->
+  <div class="checkout-empty" id="checkout-empty" style="display:none">
+    <div class="checkout-empty-icon">🛍</div>
+    <h2>Your cart is empty</h2>
+    <p>Add some beautiful dresses before proceeding to checkout.</p>
+    <a href="index.html" class="btn-primary" style="display:inline-block">← Back to Shop</a>
+  </div>
+
+  <!-- Success State -->
+  <div class="order-success" id="order-success">
+    <div class="success-check">✓</div>
+    <h2>Order <em>Confirmed!</em></h2>
+    <p>Thank you for shopping with Lakme Designers. Your order has been placed successfully. You will receive a confirmation message shortly.</p>
+    <div class="order-id-box">
+      <small>Order ID</small>
+      <span id="order-id-display">LD-000000</span>
+    </div>
+    <p style="font-size:12px; color:var(--muted);">🚚 Estimated delivery: <strong>5–7 business days</strong></p>
+    <div class="order-success-actions" style="margin-top: 32px">
+      <a href="index.html" class="btn-back-home">Continue Shopping</a>
+      <a href="https://wa.me/919876543210" target="_blank" class="btn-whatsapp">💬 Track on WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Main Checkout Layout -->
+  <div class="checkout-layout" id="checkout-main">
+
+    <!-- LEFT: Form Panel -->
+    <div class="checkout-form-panel">
+
+      <!-- Section 1: Delivery Details -->
+      <form id="checkout-form" novalidate>
+        <div class="form-section">
+          <h2 class="form-section-title">Delivery <em>Details</em></h2>
+
+          <div class="form-row" style="margin-bottom:16px">
+            <div class="form-group" id="fg-fname">
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" name="fname" placeholder="Priya" autocomplete="given-name">
+              <span class="field-error">Please enter your first name</span>
+            </div>
+            <div class="form-group" id="fg-lname">
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" name="lname" placeholder="Sharma" autocomplete="family-name">
+              <span class="field-error">Please enter your last name</span>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-bottom:16px">
+            <div class="form-group" id="fg-phone">
+              <label for="phone">Mobile Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" maxlength="13">
+              <span class="field-error">Enter a valid 10-digit mobile number</span>
+            </div>
+            <div class="form-group" id="fg-email">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="priya@example.com" autocomplete="email">
+              <span class="field-error">Enter a valid email address</span>
+            </div>
+          </div>
+
+          <div class="form-row single" style="margin-bottom:16px">
+            <div class="form-group" id="fg-address">
+              <label for="address">Full Address *</label>
+              <textarea id="address" name="address" placeholder="House / Plot No., Street, Area / Locality" rows="3"></textarea>
+              <span class="field-error">Please enter your delivery address</span>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-bottom:16px">
+            <div class="form-group" id="fg-city">
+              <label for="city">City *</label>
+              <input type="text" id="city" name="city" placeholder="Chennai" autocomplete="address-level2">
+              <span class="field-error">Please enter your city</span>
+            </div>
+            <div class="form-group" id="fg-pincode">
+              <label for="pincode">PIN Code *</label>
+              <input type="text" id="pincode" name="pincode" placeholder="600001" maxlength="6" autocomplete="postal-code">
+              <span class="field-error">Enter a valid 6-digit PIN code</span>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-bottom:0">
+            <div class="form-group" id="fg-state">
+              <label for="state">State *</label>
+              <select id="state" name="state">
+                <option value="">Select State</option>
+                <option>Andhra Pradesh</option>
+                <option>Arunachal Pradesh</option>
+                <option>Assam</option>
+                <option>Bihar</option>
+                <option>Chhattisgarh</option>
+                <option>Goa</option>
+                <option>Gujarat</option>
+                <option>Haryana</option>
+                <option>Himachal Pradesh</option>
+                <option>Jharkhand</option>
+                <option>Karnataka</option>
+                <option>Kerala</option>
+                <option>Madhya Pradesh</option>
+                <option>Maharashtra</option>
+                <option>Manipur</option>
+                <option>Meghalaya</option>
+                <option>Mizoram</option>
+                <option>Nagaland</option>
+                <option>Odisha</option>
+                <option>Punjab</option>
+                <option>Rajasthan</option>
+                <option>Sikkim</option>
+                <option>Tamil Nadu</option>
+                <option>Telangana</option>
+                <option>Tripura</option>
+                <option>Uttar Pradesh</option>
+                <option>Uttarakhand</option>
+                <option>West Bengal</option>
+                <option>Delhi</option>
+                <option>Jammu & Kashmir</option>
+                <option>Ladakh</option>
+                <option>Puducherry</option>
+              </select>
+              <span class="field-error">Please select your state</span>
+            </div>
+            <div class="form-group">
+              <label for="country">Country</label>
+              <input type="text" id="country" name="country" value="India" readonly style="background: var(--blush); color: var(--muted);">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Payment Method -->
+        <div class="form-section">
+          <h2 class="form-section-title">Payment <em>Method</em></h2>
+
+          <div class="payment-options">
+
+            <label class="payment-option selected" id="opt-upi">
+              <input type="radio" name="payment" value="upi" checked>
+              <div class="payment-option-icon">💳</div>
+              <div class="payment-option-label">
+                <strong>UPI / Google Pay / PhonePe</strong>
+                <span>Pay instantly via any UPI app</span>
+              </div>
+            </label>
+            <div class="upi-detail visible" id="upi-field">
+              <label>Your UPI ID</label>
+              <input type="text" id="upi-id" placeholder="name@upi or phone@ybl" autocomplete="off">
+            </div>
+
+            <label class="payment-option" id="opt-card">
+              <input type="radio" name="payment" value="card">
+              <div class="payment-option-icon">🏦</div>
+              <div class="payment-option-label">
+                <strong>Credit / Debit Card</strong>
+                <span>Visa, Mastercard, RuPay accepted</span>
+              </div>
+            </label>
+
+            <label class="payment-option" id="opt-netbanking">
+              <input type="radio" name="payment" value="netbanking">
+              <div class="payment-option-icon">🌐</div>
+              <div class="payment-option-label">
+                <strong>Net Banking</strong>
+                <span>All major banks supported</span>
+              </div>
+            </label>
+
+            <label class="payment-option" id="opt-cod">
+              <input type="radio" name="payment" value="cod">
+              <div class="payment-option-icon">💵</div>
+              <div class="payment-option-label">
+                <strong>Cash on Delivery</strong>
+                <span>Pay when your order arrives · ₹40 COD fee applies</span>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Place Order -->
+        <button type="submit" class="place-order-btn" id="place-order-btn">
+          ✦ Place Order Securely
+        </button>
+        <p class="place-order-note">🔒 Your payment info is encrypted and secure. By placing this order you agree to our <a href="#" style="color:var(--accent)">Terms & Conditions</a>.</p>
+
+      </form>
+    </div>
+
+    <!-- RIGHT: Order Summary -->
+    <div class="order-summary">
+      <div class="order-summary-header">
+        <h3>Order Summary</h3>
+        <span class="order-summary-count" id="summary-count">0 item(s)</span>
+      </div>
+
+      <div class="order-summary-items" id="summary-items">
+        <!-- populated by JS -->
+      </div>
+
+      <!-- Coupon -->
+      <div class="coupon-box">
+        <input type="text" id="coupon-input" placeholder="COUPON CODE">
+        <button class="coupon-apply-btn" id="coupon-apply-btn">Apply</button>
+      </div>
+      <div class="coupon-msg" id="coupon-msg"></div>
+
+      <!-- Price breakdown -->
+      <div class="price-breakdown">
+        <div class="price-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">₹0</span>
+        </div>
+        <div class="price-row" id="discount-row" style="display:none">
+          <span>Discount</span>
+          <span class="savings" id="discount-val">−₹0</span>
+        </div>
+        <div class="price-row">
+          <span>Shipping</span>
+          <span id="shipping-val">₹0</span>
+        </div>
+        <div class="price-row">
+          <span>COD Fee</span>
+          <span id="cod-fee-val" style="display:none">₹40</span>
+          <span id="cod-fee-none">—</span>
+        </div>
+        <div class="price-row total">
+          <span>Total</span>
+          <span id="summary-total">₹0</span>
+        </div>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="secure-strip">
+        <span class="secure-badge">✦ Free Returns</span>
+        <span class="secure-badge">🔒 Secure Pay</span>
+        <span class="secure-badge">🚚 Fast Delivery</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+  <script>
+    // ========================
+    //  LOAD CART FROM STORAGE
+    // ========================
+    const cart = JSON.parse(localStorage.getItem("ld_cart") || "[]");
+
+    function formatPrice(p) {
+      return "₹" + p.toLocaleString("en-IN");
+    }
+
+    // Coupons
+    const COUPONS = {
+      "WELCOME10": { type: "percent", val: 10 },
+      "LAKME20": { type: "percent", val: 20 },
+      "FREESHIP": { type: "freeship", val: 99 }
+    };
+    let activeCoupon = null;
+
+    function getSubtotal() {
+      return cart.reduce((s, item) => s + item.price * item.qty, 0);
+    }
+
+    function getShipping(subtotal) {
+      return subtotal >= 2999 ? 0 : 99;
+    }
+
+    function isCOD() {
+      return document.querySelector('input[name="payment"]:checked')?.value === "cod";
+    }
+
+    function updatePrices() {
+      const sub = getSubtotal();
+      let discountAmt = 0;
+      let shipping = getShipping(sub);
+
+      if (activeCoupon) {
+        if (activeCoupon.type === "percent") {
+          discountAmt = Math.round(sub * activeCoupon.val / 100);
+        } else if (activeCoupon.type === "freeship") {
+          if (shipping > 0) {
+            discountAmt = shipping; // Display ₹99 as the discount
+            shipping = 0;           // Make actual shipping free
+          } else {
+             // Already free shipping because > 2999
+             discountAmt = 0;
+          }
+        }
+      }
+
+      const discountedSub = sub - discountAmt;
+      const cod = isCOD() ? 40 : 0;
+      // If we applied FREESHIP, `shipping` is now 0. If percent, `shipping` is based on subtotal. Wait, in original it was `getShipping(discountedSub)`. Let's stick strictly to `shipping` calculated before discount unless FREESHIP forces it 0.
+      const total = discountedSub + shipping + cod;
+
+      document.getElementById("summary-subtotal").textContent = formatPrice(sub);
+      document.getElementById("shipping-val").textContent = shipping === 0
+        ? "FREE"
+        : formatPrice(shipping);
+      document.getElementById("shipping-val").innerHTML = shipping === 0
+        ? '<span class="free-tag">FREE</span>'
+        : formatPrice(shipping);
+
+      if (discountAmt > 0) {
+        document.getElementById("discount-row").style.display = "flex";
+        document.getElementById("discount-val").textContent = "−" + formatPrice(discountAmt);
+      } else {
+        document.getElementById("discount-row").style.display = "none";
+      }
+
+      const codFeeVal = document.getElementById("cod-fee-val");
+      const codFeeNone = document.getElementById("cod-fee-none");
+      if (cod > 0) {
+        codFeeVal.style.display = "inline";
+        codFeeNone.style.display = "none";
+      } else {
+        codFeeVal.style.display = "none";
+        codFeeNone.style.display = "inline";
+      }
+
+      document.getElementById("summary-total").textContent = formatPrice(total);
+    }
+
+    // ========================
+    //  RENDER ORDER SUMMARY
+    // ========================
+    function renderSummary() {
+      const container = document.getElementById("summary-items");
+      const countEl = document.getElementById("summary-count");
+      container.innerHTML = "";
+
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      countEl.textContent = totalQty + " item" + (totalQty !== 1 ? "s" : "");
+
+      cart.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "summary-item";
+        div.innerHTML = `
+          <div class="summary-item-emoji">
+            ${item.emoji || "🛍"}
+            <div class="summary-item-qty-badge">${item.qty}</div>
+          </div>
+          <div class="summary-item-details">
+            <div class="summary-item-name">${item.name}</div>
+            <div class="summary-item-price">${formatPrice(item.price * item.qty)}</div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      updatePrices();
+    }
+
+    // ========================
+    //  HANDLE EMPTY CART
+    // ========================
+    window.addEventListener("DOMContentLoaded", () => {
+      if (cart.length === 0) {
+        document.getElementById("checkout-empty").style.display = "block";
+        document.getElementById("checkout-main").style.display = "none";
+      } else {
+        document.getElementById("checkout-empty").style.display = "none";
+        document.getElementById("checkout-main").style.display = "grid";
+        renderSummary();
+      }
+    });
+
+    // ========================
+    //  PAYMENT METHOD TOGGLE
+    // ========================
+    document.querySelectorAll('input[name="payment"]').forEach(radio => {
+      radio.addEventListener("change", function () {
+        document.querySelectorAll(".payment-option").forEach(el => el.classList.remove("selected"));
+        this.closest(".payment-option").classList.add("selected");
+
+        const upiField = document.getElementById("upi-field");
+        upiField.classList.toggle("visible", this.value === "upi");
+        updatePrices();
+      });
+    });
+
+    // ========================
+    //  COUPON CODE
+    // ========================
+    document.getElementById("coupon-apply-btn").addEventListener("click", () => {
+      const code = document.getElementById("coupon-input").value.trim().toUpperCase();
+      const msgEl = document.getElementById("coupon-msg");
+
+      if (code === "") {
+         activeCoupon = null;
+         msgEl.className = "coupon-msg";
+         msgEl.style.display = "none";
+         updatePrices();
+         return;
+      }
+
+      if (COUPONS[code]) {
+        activeCoupon = COUPONS[code];
+        msgEl.className = "coupon-msg success";
+        if (activeCoupon.type === "percent") {
+           msgEl.textContent = `✓ Coupon applied! ${activeCoupon.val}% off on your order.`;
+        } else if (activeCoupon.type === "freeship") {
+           msgEl.textContent = `✓ Coupon applied! Free shipping.`;
+        }
+        updatePrices();
+      } else {
+        activeCoupon = null;
+        msgEl.className = "coupon-msg error";
+        msgEl.textContent = "✕ Invalid coupon code. Try WELCOME10, LAKME20, or FREESHIP.";
+        updatePrices();
+      }
+    });
+
+    // ========================
+    //  FORM VALIDATION
+    // ========================
+    function validateField(inputEl, groupId, testFn, msgEl) {
+      const group = document.getElementById(groupId);
+      const valid = testFn(inputEl.value.trim());
+      group.classList.toggle("has-error", !valid);
+      return valid;
+    }
+
+    function validateAll() {
+      const fname   = document.getElementById("fname");
+      const lname   = document.getElementById("lname");
+      const phone   = document.getElementById("phone");
+      const email   = document.getElementById("email");
+      const address = document.getElementById("address");
+      const city    = document.getElementById("city");
+      const pincode = document.getElementById("pincode");
+      const state   = document.getElementById("state");
+
+      let ok = true;
+
+      ok = validateField(fname,   "fg-fname",   v => v.length >= 2,                         "") && ok;
+      ok = validateField(lname,   "fg-lname",   v => v.length >= 2,                         "") && ok;
+      ok = validateField(phone,   "fg-phone",   v => /^[6-9]\d{9}$/.test(v.replace(/\s/g,"")), "") && ok;
+      ok = validateField(email,   "fg-email",   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),  "") && ok;
+      ok = validateField(address, "fg-address", v => v.length >= 10,                         "") && ok;
+      ok = validateField(city,    "fg-city",    v => v.length >= 2,                          "") && ok;
+      ok = validateField(pincode, "fg-pincode", v => /^\d{6}$/.test(v),                      "") && ok;
+      ok = validateField(state,   "fg-state",   v => v !== "",                               "") && ok;
+
+      return ok;
+    }
+
+    // Live validation feedback
+    ["fname","lname","phone","email","address","city","pincode","state"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("blur", () => {
+        const groupId = "fg-" + id;
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        // simple non-empty check on blur
+        const bad = el.value.trim().length === 0;
+        group.classList.toggle("has-error", bad);
+      });
+    });
+
+    // ========================
+    //  SUBMIT / PLACE ORDER
+    // ========================
+    document.getElementById("checkout-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!validateAll()) {
+        // Scroll to first error
+        const firstError = document.querySelector(".form-group.has-error");
+        if (firstError) firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const btn = document.getElementById("place-order-btn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Placing your order…";
+
+      // Mark steps done
+      document.getElementById("step-bag").classList.remove("active");
+      document.getElementById("step-bag").classList.add("done");
+      document.getElementById("step-bag").querySelector(".step-num").textContent = "✓";
+
+      document.getElementById("step-address").classList.remove("active");
+      document.getElementById("step-address").classList.add("done");
+      document.getElementById("step-address").querySelector(".step-num").textContent = "✓";
+
+      document.getElementById("step-payment").classList.remove("active");
+      document.getElementById("step-payment").classList.add("done");
+      document.getElementById("step-payment").querySelector(".step-num").textContent = "✓";
+
+      document.getElementById("step-confirm").classList.add("active");
+
+      // Generate order ID
+      const orderId = "LD-" + Date.now().toString().slice(-6);
+
+      // Simulate processing delay
+      setTimeout(() => {
+        // Clear cart from storage
+        localStorage.removeItem("ld_cart");
+
+        // Show success
+        document.getElementById("checkout-main").style.display = "none";
+        const success = document.getElementById("order-success");
+        success.classList.add("visible");
+        document.getElementById("order-id-display").textContent = orderId;
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 1800);
+    });
+  </script>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+        <p class="footer-desc" style="color:rgba(255,255,255,0.7)">Premium ethnic wear for the modern Indian woman. Crafted with love, delivered with care — Anarkalis, Lehengas, Kurtis & more.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="return-policy.html">Return Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Lakme Designers. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

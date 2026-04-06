@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms and Conditions — Lakme Designers</title>
+  <meta name="description" content="Terms and Conditions for Lakme Designers ethnic wear.">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .legal-page { background: var(--deep); color: white; line-height: 1.8; padding-bottom: 80px; }
+    .legal-layout { max-width: 800px; margin: 0 auto; padding: 80px 40px 0; }
+    .legal-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: var(--gold); margin-bottom: 12px; text-align: center; }
+    .legal-updated { text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 1px; margin-bottom: 60px; text-transform: uppercase; }
+    .legal-layout h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: var(--gold); margin: 40px 0 16px; border-bottom: 1px solid rgba(201,167,106,0.2); padding-bottom: 12px; }
+    .legal-layout p { font-size: 15px; color: rgba(255,255,255,0.85); margin-bottom: 20px; font-family: 'Jost', sans-serif; }
+    .legal-layout ul { margin-left: 20px; margin-bottom: 20px; }
+    .legal-layout li { font-size: 15px; color: rgba(255,255,255,0.85); margin-bottom: 10px; padding-left: 10px; font-family: 'Jost', sans-serif; }
+    .legal-layout li::marker { color: var(--gold); }
+  </style>
+</head>
+<body class="legal-page">
+
+  <!-- Sticky Topbar -->
+  <header class="pd-topbar">
+    <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+    <div class="pd-topbar-actions">
+      <a href="index.html">← Shop</a>
+      <a href="account.html" id="topbar-account-link">Account</a>
+      <button class="pd-cart-btn" id="pd-cart-open-btn">🛍 Cart <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main class="legal-layout">
+    <h1 class="legal-title">Terms & Conditions</h1>
+    <p class="legal-updated">Last updated: April 2026</p>
+
+    <p>Welcome to Lakme Designers. These terms and conditions outline the rules and regulations for the use of Lakme Designers's Website, located at lakmedesigners.in.</p>
+
+    <h2>1. Acceptance of Terms</h2>
+    <p>By accessing this website, we assume you accept these terms and conditions. Do not continue to use Lakme Designers if you do not agree to take all of the terms and conditions stated on this page.</p>
+
+    <h2>2. Product Descriptions</h2>
+    <p>We strive to display the colors and images of our products as accurately as possible. However, due to variations in display monitors, we cannot guarantee that the color you see matches the exact fabric hue. All product descriptions and specifications are subject to change at any time without notice.</p>
+
+    <h2>3. Pricing and Payments</h2>
+    <ul>
+      <li>All prices are recorded in Indian Rupees (INR) and are inclusive of relevant taxes unless otherwise stated.</li>
+      <li>Prices for our products are subject to change without notice.</li>
+      <li>We reserve the right to refuse any order you place with us if payment cannot be verified.</li>
+    </ul>
+
+    <h2>4. Order Cancellation</h2>
+    <p>Orders can only be cancelled before they are dispatched. Once a product has been handed over to our logistic partners, cancellation is not possible, and the standard Return Policy will apply.</p>
+
+    <h2>5. Intellectual Property</h2>
+    <p>Unless otherwise stated, Lakme Designers and/or its licensors own the intellectual property rights for all material, photographs, designs, and logos on Lakme Designers. All intellectual property rights are reserved. You may not reproduce, duplicate or copy material from Lakme Designers without express written consent.</p>
+
+    <h2>6. Limitation of Liability</h2>
+    <p>In no event shall Lakme Designers, nor any of its officers, directors, and employees, be held liable for anything arising out of or in any way connected with your use of this website.</p>
+
+    <h2>7. Governing Law</h2>
+    <p>These Terms will be governed by and interpreted in accordance with the laws of India, and you submit to the non-exclusive jurisdiction of the state and federal courts located in India for the resolution of any disputes.</p>
+  </main>
+
+  <!-- Shared Cart Sidebar UI -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping Cart">
+    <div class="cart-sidebar-header">
+        <h2 class="cart-sidebar-title">Your Cart <span id="cart-count-sidebar">0</span></h2>
+        <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+        <div class="cart-empty" id="cart-empty">
+            <div class="cart-empty-icon">🛍</div>
+            <p>Your cart is empty</p>
+            <span>Add beautiful dresses to get started</span>
+        </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <p class="cart-shipping-note">🚚 Free shipping on orders above ₹2,999</p>
+        <a href="checkout.html" class="cart-checkout-btn">Proceed to Checkout →</a>
+        <button class="cart-clear-btn" id="cart-clear-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Lakme <span>Designers</span></a>
+        <p class="footer-desc" style="color:rgba(255,255,255,0.7)">Premium ethnic wear for the modern Indian woman. Crafted with love, delivered with care — Anarkalis, Lehengas, Kurtis & more.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="return-policy.html">Return Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Lakme Designers. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Auth link dynamic update
+      const accountLink = document.getElementById("topbar-account-link");
+      if (localStorage.getItem("ld_user") && accountLink) {
+        accountLink.textContent = "My Account";
+      }
+
+      // Cart binding
+      const pdCartBtn = document.getElementById("pd-cart-open-btn");
+      if(pdCartBtn) {
+        pdCartBtn.addEventListener("click", () => {
+          document.getElementById("cart-sidebar")?.classList.add("open");
+          document.getElementById("cart-overlay")?.classList.add("active");
+          document.body.style.overflow = "hidden";
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Return Policy — Lakme Designers</title>
+  <meta name="description" content="Return Policy for Lakme Designers ethnic wear.">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .legal-page { background: var(--deep); color: white; line-height: 1.8; padding-bottom: 80px; }
+    .legal-layout { max-width: 800px; margin: 0 auto; padding: 80px 40px 0; }
+    .legal-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: var(--gold); margin-bottom: 12px; text-align: center; }
+    .legal-updated { text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 1px; margin-bottom: 60px; text-transform: uppercase; }
+    .legal-layout h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: var(--gold); margin: 40px 0 16px; border-bottom: 1px solid rgba(201,167,106,0.2); padding-bottom: 12px; }
+    .legal-layout p { font-size: 15px; color: rgba(255,255,255,0.85); margin-bottom: 20px; font-family: 'Jost', sans-serif; }
+    .legal-layout ul { margin-left: 20px; margin-bottom: 20px; }
+    .legal-layout li { font-size: 15px; color: rgba(255,255,255,0.85); margin-bottom: 10px; padding-left: 10px; font-family: 'Jost', sans-serif; }
+    .legal-layout li::marker { color: var(--gold); }
+  </style>
+</head>
+<body class="legal-page">
+
+  <!-- Sticky Topbar -->
+  <header class="pd-topbar">
+    <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+    <div class="pd-topbar-actions">
+      <a href="index.html">← Shop</a>
+      <a href="account.html" id="topbar-account-link">Account</a>
+      <button class="pd-cart-btn" id="pd-cart-open-btn">🛍 Cart <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main class="legal-layout">
+    <h1 class="legal-title">Return Policy</h1>
+    <p class="legal-updated">Last updated: April 2026</p>
+
+    <p>We want you to love your purchase at Lakme Designers. If for any reason you are not completely satisfied, we are happy to offer a straightforward return and exchange process.</p>
+
+    <h2>1. 7-Day Return Window</h2>
+    <p>You have exactly 7 days from the date of receiving your parcel to initiate a return or exchange request. Any requests placed outside of this 7-day window cannot be accommodated under our standard policy.</p>
+
+    <h2>2. Conditions for Return</h2>
+    <p>To be eligible for a return or an exchange, your item must meet the following strict conditions:</p>
+    <ul>
+      <li>The ethnic wear must be completely unused, unwashed, and undamaged.</li>
+      <li>It must be securely packed in the original Lakme Designers packaging.</li>
+      <li>All original brand tags, labels, and hygiene seals must remain fully intact and attached.</li>
+    </ul>
+
+    <h2>3. Non-Returnable Items</h2>
+    <p>Please note that for hygiene and custom-tailoring reasons, we cannot accept returns or exchanges on the following products:</p>
+    <ul>
+      <li>All types of Jewellery.</li>
+      <li>Fully stitched / custom altered garments.</li>
+      <li>Products purchased on clearance or final sale.</li>
+    </ul>
+
+    <h2>4. Exchange Process</h2>
+    <p>If you need a different size or color, the fastest way to ensure you get what you want is to return the item you have, and once the return is accepted, make a separate purchase for the new item. We will ship out exchanges within 2-3 business days after receiving the returned piece.</p>
+
+    <h2>5. Refund Timeline</h2>
+    <p>Once we receive and inspect your returned item, we will notify you of the approval or rejection of your refund. If approved, your refund will be processed back to your original method of payment within 5-7 business days depending on your bank.</p>
+
+    <h2>6. How to Initiate a Return</h2>
+    <p>To start a return simply reach out to our support team quoting your beautiful Order ID:</p>
+    <ul>
+      <li><strong>WhatsApp:</strong> +91 98765 43210</li>
+      <li><strong>Email:</strong> support@lakmedesigners.in</li>
+    </ul>
+    <p>Our team will provide you the return shipping label and further instructions.</p>
+
+  </main>
+
+  <!-- Shared Cart Sidebar UI -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping Cart">
+    <div class="cart-sidebar-header">
+        <h2 class="cart-sidebar-title">Your Cart <span id="cart-count-sidebar">0</span></h2>
+        <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+        <div class="cart-empty" id="cart-empty">
+            <div class="cart-empty-icon">🛍</div>
+            <p>Your cart is empty</p>
+            <span>Add beautiful dresses to get started</span>
+        </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <p class="cart-shipping-note">🚚 Free shipping on orders above ₹2,999</p>
+        <a href="checkout.html" class="cart-checkout-btn">Proceed to Checkout →</a>
+        <button class="cart-clear-btn" id="cart-clear-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Lakme <span>Designers</span></a>
+        <p class="footer-desc" style="color:rgba(255,255,255,0.7)">Premium ethnic wear for the modern Indian woman. Crafted with love, delivered with care — Anarkalis, Lehengas, Kurtis & more.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="return-policy.html">Return Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Lakme Designers. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Auth link dynamic update
+      const accountLink = document.getElementById("topbar-account-link");
+      if (localStorage.getItem("ld_user") && accountLink) {
+        accountLink.textContent = "My Account";
+      }
+
+      // Cart binding
+      const pdCartBtn = document.getElementById("pd-cart-open-btn");
+      if(pdCartBtn) {
+        pdCartBtn.addEventListener("click", () => {
+          document.getElementById("cart-sidebar")?.classList.add("open");
+          document.getElementById("cart-overlay")?.classList.add("active");
+          document.body.style.overflow = "hidden";
+        });
+      }
+    });
+  </script>
+</body>
+</html>

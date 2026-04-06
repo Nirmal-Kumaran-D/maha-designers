@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Lakme Designers</title>
+  <meta name="description" content="Get in touch with Lakme Designers for queries, support, or bulk orders.">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .contact-page { background: var(--deep); color: white; display: flex; flex-direction: column; min-height: 100vh; }
+    
+    .contact-hero {
+      text-align: center;
+      padding: 100px 40px 60px;
+    }
+    .contact-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 8vw, 64px); font-weight: 300; color: var(--gold); margin-bottom: 16px; }
+    .contact-hero h1 em { font-style: italic; color: white; }
+    .contact-hero p { font-size: 15px; color: rgba(255,255,255,0.7); max-width: 500px; margin: 0 auto; letter-spacing: 0.5px; line-height: 1.6; }
+    
+    .contact-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px 100px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+    }
+    
+    @media (max-width: 800px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+    }
+    
+    .contact-details {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(201,167,106,0.15);
+      padding: 48px 40px;
+      height: fit-content;
+    }
+    .contact-info-item {
+      margin-bottom: 32px;
+    }
+    .contact-info-item:last-child { margin-bottom: 0; }
+    .info-icon { font-size: 24px; color: var(--gold); margin-bottom: 12px; }
+    .info-title { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 600; }
+    .info-desc { font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+    .info-desc a { color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.2s; }
+    .info-desc a:hover { color: var(--gold); }
+    
+    .contact-form-wrapper {
+      padding: 20px 0;
+    }
+    .c-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .c-form-group label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+    }
+    .c-form-group input, 
+    .c-form-group select, 
+    .c-form-group textarea {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 16px 20px;
+      font-family: 'Jost', sans-serif;
+      font-size: 15px;
+      color: white;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+      width: 100%;
+    }
+    .c-form-group select option { background: var(--deep); color: white; }
+    .c-form-group input:focus, 
+    .c-form-group select:focus, 
+    .c-form-group textarea:focus {
+      border-color: var(--gold);
+      background: rgba(201,167,106,0.05);
+    }
+    .c-submit-btn {
+      background: var(--gold);
+      color: var(--deep);
+      border: none;
+      padding: 18px 40px;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-family: 'Jost', sans-serif;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.1s;
+      width: 100%;
+    }
+    .c-submit-btn:hover { background: var(--gold-light); }
+    .c-submit-btn:active { transform: scale(0.99); }
+  </style>
+</head>
+<body class="contact-page">
+
+  <!-- Sticky Topbar -->
+  <header class="pd-topbar" style="background: var(--deep); border-bottom: 1px solid rgba(201,167,106,0.15);">
+    <a href="index.html" class="logo" style="color:white">Lakme <span style="color:var(--gold)">Designers</span></a>
+    <div class="pd-topbar-actions">
+      <a href="index.html" style="color:white">← Shop</a>
+      <a href="account.html" id="topbar-account-link" style="color:white">Account</a>
+      <button class="pd-cart-btn" id="pd-cart-open-btn" style="color:white">🛍 Cart <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-hero">
+      <h1>Get in <em>Touch</em></h1>
+      <p>Have a question about an outfit? Or need help with your order? Send us a message and we'll be thrilled to assist you.</p>
+    </section>
+
+    <section class="contact-layout">
+      <!-- Contact Details -->
+      <aside class="contact-details">
+        <div class="contact-info-item">
+          <div class="info-icon">💬</div>
+          <h4 class="info-title">WhatsApp Support</h4>
+          <p class="info-desc"><a href="https://wa.me/919876543210" target="_blank">+91 98765 43210</a></p>
+        </div>
+        <div class="contact-info-item">
+          <div class="info-icon">✉️</div>
+          <h4 class="info-title">Email Us</h4>
+          <p class="info-desc"><a href="mailto:support@lakmedesigners.in">support@lakmedesigners.in</a></p>
+        </div>
+        <div class="contact-info-item">
+          <div class="info-icon">🕰️</div>
+          <h4 class="info-title">Business Hours</h4>
+          <p class="info-desc">Monday – Saturday<br>10:00 AM – 7:00 PM IST</p>
+        </div>
+        <div class="contact-info-item" style="margin-top: 40px; padding-top: 40px; border-top: 1px dashed rgba(201,167,106,0.2);">
+          <p class="info-desc" style="font-size: 13px; color: rgba(255,255,255,0.5);">We aim to reply to all queries within 24 business hours.</p>
+        </div>
+      </aside>
+
+      <!-- Contact Form -->
+      <div class="contact-form-wrapper">
+        <form id="contact-form">
+          <div class="c-form-group">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" required placeholder="Enter your full name">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="c-form-group">
+              <label for="c-email">Email Address</label>
+              <input type="email" id="c-email" required placeholder="you@example.com">
+            </div>
+            <div class="c-form-group">
+              <label for="c-phone">Phone Number</label>
+              <input type="tel" id="c-phone" required placeholder="+91">
+            </div>
+          </div>
+          <div class="c-form-group">
+            <label for="c-subject">Subject</label>
+            <select id="c-subject" required>
+              <option value="" disabled selected>Select an option</option>
+              <option value="Order Query">Order Query</option>
+              <option value="Return Request">Return Request</option>
+              <option value="Bulk Order">Bulk Order</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="c-form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" rows="5" required placeholder="How can we help you?"></textarea>
+          </div>
+          <button type="submit" class="c-submit-btn">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Cart Sidebar UI -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping Cart">
+    <div class="cart-sidebar-header">
+        <h2 class="cart-sidebar-title">Your Cart <span id="cart-count-sidebar">0</span></h2>
+        <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+        <div class="cart-empty" id="cart-empty">
+            <div class="cart-empty-icon">🛍</div>
+            <p>Your cart is empty</p>
+            <span>Add beautiful dresses to get started</span>
+        </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <p class="cart-shipping-note">🚚 Free shipping on orders above ₹2,999</p>
+        <a href="checkout.html" class="cart-checkout-btn">Proceed to Checkout →</a>
+        <button class="cart-clear-btn" id="cart-clear-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" style="background:var(--gold); color:var(--deep); box-shadow:0 10px 30px rgba(201,167,106,0.3);"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+        <p class="footer-desc" style="color:rgba(255,255,255,0.7)">Premium ethnic wear for the modern Indian woman. Crafted with love, delivered with care — Anarkalis, Lehengas, Kurtis & more.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="return-policy.html">Return Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Lakme Designers. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Auth link dynamic update
+      const accountLink = document.getElementById("topbar-account-link");
+      if (localStorage.getItem("ld_user") && accountLink) {
+        accountLink.textContent = "My Account";
+      }
+
+      // Cart binding
+      const pdCartBtn = document.getElementById("pd-cart-open-btn");
+      if(pdCartBtn) {
+        pdCartBtn.addEventListener("click", () => {
+          document.getElementById("cart-sidebar")?.classList.add("open");
+          document.getElementById("cart-overlay")?.classList.add("active");
+          document.body.style.overflow = "hidden";
+        });
+      }
+
+      // Contact Form Submission
+      const form = document.getElementById("contact-form");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          
+          // Show toast
+          const toast = document.getElementById("toast");
+          toast.textContent = "✓ We'll get back to you within 24 hours!";
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 4000);
+
+          // Reset form
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

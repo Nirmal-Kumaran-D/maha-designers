@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================
+       SEO: Core (populated by JS per product)
+  ============================ -->
+  <title id="page-title">Product — Lakme Designers</title>
+  <meta name="description" id="page-desc" content="Shop premium ethnic wear at Lakme Designers. Handcrafted Anarkalis, Lehengas & Drapewear.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" id="page-canonical" href="https://www.lakmedesigners.in/product.html">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+  <!-- ============================
+       SEO: Open Graph (populated by JS)
+  ============================ -->
+  <meta property="og:type"        content="product">
+  <meta property="og:url"         id="og-url"   content="https://www.lakmedesigners.in/product.html">
+  <meta property="og:title"       id="og-title" content="Product — Lakme Designers">
+  <meta property="og:description" id="og-desc"  content="Shop premium ethnic wear at Lakme Designers.">
+  <meta property="og:image"       id="og-image" content="https://www.lakmedesigners.in/images/og-product.jpg">
+  <meta property="og:site_name"   content="Lakme Designers">
+  <meta property="og:locale"      content="en_IN">
+  <meta property="product:price:amount"   id="og-price"    content="0">
+  <meta property="product:price:currency" content="INR">
+
+  <!-- ============================
+       SEO: Twitter Card
+  ============================ -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       id="tw-title" content="Product — Lakme Designers">
+  <meta name="twitter:description" id="tw-desc"  content="Shop premium ethnic wear online.">
+  <meta name="twitter:image"       id="tw-image" content="https://www.lakmedesigners.in/images/og-product.jpg">
+
+  <!-- ============================
+       SEO: Product Structured Data (JSON-LD, updated by JS)
+  ============================ -->
+  <script type="application/ld+json" id="product-jsonld">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Lakme Designers — Ethnic Wear",
+    "brand": { "@type": "Brand", "name": "Lakme Designers" },
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "seller": { "@type": "Organization", "name": "Lakme Designers" }
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ============================
+       PRODUCT DETAIL PAGE
+    ============================ */
+
+    /* Topbar / Nav re-use */
+    .pd-topbar {
+      background: var(--deep);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(201,167,106,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .pd-topbar .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 0;
+    }
+
+    .pd-topbar .logo span { font-style: italic; color: var(--gold-light); }
+
+    .pd-topbar-actions { display: flex; gap: 20px; align-items: center; }
+
+    .pd-topbar-actions a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .pd-topbar-actions a:hover { color: var(--gold); }
+
+    .pd-cart-btn {
+      background: var(--gold);
+      color: var(--deep) !important;
+      padding: 8px 18px;
+      font-weight: 600 !important;
+      font-size: 11px !important;
+      cursor: pointer;
+      border: none;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .pd-cart-btn:hover { background: var(--gold-light) !important; }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: 16px 60px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    .breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--text); font-weight: 500; }
+
+    /* Main layout */
+    .pd-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 48px 60px;
+      align-items: start;
+    }
+
+    /* ============================
+       LEFT: IMAGE GALLERY
+    ============================ */
+    .pd-gallery {
+      position: sticky;
+      top: 80px;
+      padding-right: 48px;
+    }
+
+    .pd-main-image {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #f8f0e8, #f0e4d4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 120px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      cursor: zoom-in;
+    }
+
+    .pd-main-image-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--muted);
+      font-weight: 300;
+      margin-top: 12px;
+    }
+
+    .pd-badge-overlay {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+    }
+
+    .pd-badge {
+      background: var(--accent);
+      color: white;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .pd-badge.new { background: #1a7a3c; }
+
+    .pd-wishlist-overlay {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+
+    .pd-wishlist-overlay:hover { background: var(--blush); }
+    .pd-wishlist-overlay.wishlisted { color: var(--accent); }
+
+    /* Thumbnails */
+    .pd-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .pd-thumb {
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #f8f0e8, #f0e4d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+      opacity: 0.7;
+    }
+
+    .pd-thumb:hover, .pd-thumb.active {
+      border-color: var(--gold);
+      opacity: 1;
+    }
+
+    /* Share bar */
+    .pd-share {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pd-share-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pd-share-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .pd-share-btn:hover { border-color: var(--gold); background: var(--blush); }
+
+    /* ============================
+       RIGHT: PRODUCT INFO
+    ============================ */
+    .pd-info { padding-left: 8px; }
+
+    .pd-category-tag {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .pd-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Rating */
+    .pd-rating {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pd-stars { color: #f5a623; font-size: 14px; letter-spacing: 1px; }
+
+    .pd-rating-text {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .pd-rating-text a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Price */
+    .pd-price-block {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .pd-price-current {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .pd-price-original {
+      font-size: 18px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .pd-price-saving {
+      font-size: 12px;
+      background: rgba(139, 38, 53, 0.1);
+      color: var(--accent);
+      padding: 3px 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .pd-tax-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    .pd-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    /* Size Selector */
+    .pd-option-label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pd-option-label a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    .pd-sizes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .pd-size-btn {
+      width: 52px;
+      height: 52px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Jost', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pd-size-btn:hover { border-color: var(--gold); }
+
+    .pd-size-btn.selected {
+      border-color: var(--deep);
+      background: var(--deep);
+      color: var(--gold);
+    }
+
+    .pd-size-btn.out-of-stock {
+      opacity: 0.4;
+      cursor: not-allowed;
+      position: relative;
+      text-decoration: line-through;
+    }
+
+    /* Color Selector */
+    .pd-colors {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .pd-color-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .pd-color-btn::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .pd-color-btn:hover::after { border-color: var(--gold); }
+    .pd-color-btn.selected::after { border-color: var(--deep); }
+
+    /* Quantity + Add to Cart */
+    .pd-actions {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: stretch;
+    }
+
+    .pd-qty-control {
+      display: flex;
+      border: 1.5px solid var(--border);
+      align-items: center;
+    }
+
+    .pd-qty-btn {
+      width: 44px;
+      height: 56px;
+      background: var(--blush);
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pd-qty-btn:hover { background: var(--gold-light); }
+
+    .pd-qty-val {
+      width: 52px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      border: none;
+      outline: none;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .pd-add-btn {
+      flex: 1;
+      background: var(--deep);
+      color: var(--gold);
+      border: none;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-family: 'Jost', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+      height: 56px;
+    }
+
+    .pd-add-btn:hover { background: #2d1f15; }
+    .pd-add-btn:active { transform: scale(0.99); }
+
+    .pd-buy-btn {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-family: 'Jost', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+      height: 52px;
+      margin-bottom: 20px;
+    }
+
+    .pd-buy-btn:hover { background: #7a1f2d; }
+
+    /* Trust badges */
+    .pd-trust {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 16px;
+      background: var(--blush);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .pd-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .pd-trust-item .icon { font-size: 16px; }
+
+    /* Pincode checker */
+    .pd-pincode-check {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+
+    .pd-pincode-check input {
+      flex: 1;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      outline: none;
+      max-width: 180px;
+    }
+
+    .pd-pincode-check input:focus { border-color: var(--gold); }
+
+    .pd-pincode-btn {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-family: 'Jost', sans-serif;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .pd-pincode-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .pd-pincode-result { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .pd-pincode-result.ok { color: #1a7a3c; }
+
+    /* ============================
+       TABS SECTION
+    ============================ */
+    .pd-tabs-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 60px 80px;
+    }
+
+    .pd-tabs-nav {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+
+    .pd-tab-btn {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .pd-tab-btn.active { color: var(--text); }
+
+    .pd-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .pd-tab-panel { display: none; animation: heroFadeIn 0.3s ease both; }
+    .pd-tab-panel.active { display: block; }
+
+    .pd-tab-panel p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    .pd-tab-panel h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* Size guide table */
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .size-table th {
+      background: var(--deep);
+      color: var(--gold);
+      padding: 10px 16px;
+      text-align: left;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .size-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .size-table tr:nth-child(even) td { background: var(--blush); }
+
+    /* Care list */
+    .care-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .care-list li {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .care-list li::before { content: '✦'; color: var(--gold); font-size: 10px; }
+
+    /* ============================
+       RELATED PRODUCTS
+    ============================ */
+    .pd-related {
+      background: var(--blush);
+      padding: 64px 60px;
+    }
+
+    .pd-related .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+
+    .pd-related .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .pd-related .section-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* ============================
+       TOAST (reuse from main)
+    ============================ */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--deep);
+      color: var(--gold-light);
+      padding: 12px 28px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      border-left: 3px solid var(--gold);
+      z-index: 1300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 900px) {
+      .pd-layout {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+
+      .pd-gallery { position: static; padding-right: 0; }
+      .pd-info    { padding-left: 0; margin-top: 32px; }
+      .breadcrumb { padding: 12px 20px; }
+      .pd-tabs-section { padding: 0 20px 60px; }
+      .pd-related { padding: 48px 20px; }
+      .pd-topbar  { padding: 0 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky Topbar -->
+  <header class="pd-topbar">
+    <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+    <div class="pd-topbar-actions">
+      <a href="index.html">← Shop</a>
+      <a href="wishlist.html" style="margin-right: 5px;">♡ Wishlist</a>
+      <a href="account.html" id="topbar-account-link">Account</a>
+      <button class="pd-cart-btn" id="pd-cart-open-btn">🛍 Cart <span id="pd-cart-count">0</span></button>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>›</span>
+    <a href="index.html" id="bc-category">Collections</a>
+    <span>›</span>
+    <span id="bc-product">Product</span>
+  </div>
+
+  <!-- Main product layout -->
+  <div class="pd-layout">
+
+    <!-- LEFT: Gallery -->
+    <div class="pd-gallery">
+      <div class="pd-main-image" id="pd-main-image">
+        <span id="pd-main-emoji" style="font-size:130px">🪷</span>
+        <span class="pd-main-image-label" id="pd-series-label">Series</span>
+        <div class="pd-badge-overlay">
+          <span class="pd-badge" id="pd-discount-badge" style="display:none">22% OFF</span>
+        </div>
+        <div class="pd-wishlist-overlay" id="pd-wishlist-btn" title="Add to Wishlist">♡</div>
+      </div>
+
+      <!-- Thumbnails (decorative angles of same emoji for now) -->
+      <div class="pd-thumbs" id="pd-thumbs">
+        <div class="pd-thumb active" data-view="front">🪷</div>
+        <div class="pd-thumb" data-view="back">🪷</div>
+        <div class="pd-thumb" data-view="side">🪷</div>
+        <div class="pd-thumb" data-view="detail">🧵</div>
+      </div>
+
+      <!-- Share -->
+      <div class="pd-share">
+        <span class="pd-share-label">Share:</span>
+        <a href="#" class="pd-share-btn" title="WhatsApp">💬</a>
+        <a href="#" class="pd-share-btn" title="Instagram">📸</a>
+        <a href="#" class="pd-share-btn" title="Copy Link" id="copy-link-btn">🔗</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Product Info -->
+    <div class="pd-info">
+      <p class="pd-category-tag" id="pd-category-tag">✦ New Arrival</p>
+      <h1 class="pd-title" id="pd-title">Loading...</h1>
+
+      <!-- Rating -->
+      <div class="pd-rating">
+        <span class="pd-stars">★★★★★</span>
+        <span class="pd-rating-text"><strong id="pd-rating-val">4.8</strong> · <a href="#reviews">See all reviews</a></span>
+      </div>
+
+      <!-- Price -->
+      <div class="pd-price-block">
+        <span class="pd-price-current" id="pd-price-current">₹0</span>
+        <span class="pd-price-original" id="pd-price-original" style="display:none">₹0</span>
+        <span class="pd-price-saving"  id="pd-price-saving"   style="display:none">0% OFF</span>
+      </div>
+      <p class="pd-tax-note">Inclusive of all taxes · Free shipping above ₹2,999</p>
+
+      <div class="pd-divider"></div>
+
+      <!-- Color Selection -->
+      <div>
+        <p class="pd-option-label">Color: <span id="pd-selected-color" style="color:var(--text); font-weight:600">Rose Gold</span></p>
+        <div class="pd-colors" id="pd-colors">
+          <div class="pd-color-btn selected" style="background:#c9a76a" data-color="Rose Gold" title="Rose Gold"></div>
+          <div class="pd-color-btn" style="background:#8b2635" data-color="Deep Crimson" title="Deep Crimson"></div>
+          <div class="pd-color-btn" style="background:#1a1a3e" data-color="Midnight Navy" title="Midnight Navy"></div>
+          <div class="pd-color-btn" style="background:#2d5a27" data-color="Emerald Green" title="Emerald Green"></div>
+          <div class="pd-color-btn" style="background:#5c3d2e" data-color="Earthy Brown" title="Earthy Brown"></div>
+        </div>
+      </div>
+
+      <!-- Size Selection -->
+      <div>
+        <p class="pd-option-label">
+          Size:
+          <a href="#" id="size-guide-trigger" class="size-guide-link">📏 Size Guide</a>
+        </p>
+        <div class="pd-sizes">
+          <button class="pd-size-btn" data-size="XS">XS</button>
+          <button class="pd-size-btn" data-size="S">S</button>
+          <button class="pd-size-btn" data-size="M">M</button>
+          <button class="pd-size-btn selected" data-size="L">L</button>
+          <button class="pd-size-btn" data-size="XL">XL</button>
+          <button class="pd-size-btn" data-size="XXL">XXL</button>
+          <button class="pd-size-btn out-of-stock" data-size="3XL" title="Out of Stock">3XL</button>
+        </div>
+      </div>
+
+      <!-- Qty + Add to Cart -->
+      <p class="pd-option-label" style="margin-bottom: 12px;">Quantity</p>
+      <div class="pd-actions">
+        <div class="pd-qty-control">
+          <button class="pd-qty-btn" id="pd-qty-minus">−</button>
+          <input class="pd-qty-val" type="number" id="pd-qty-val" value="1" min="1" max="10" readonly>
+          <button class="pd-qty-btn" id="pd-qty-plus">+</button>
+        </div>
+        <button class="pd-add-btn" id="pd-add-btn">✦ Add to Cart</button>
+      </div>
+
+      <button class="pd-buy-btn" id="pd-buy-btn">⚡ Buy Now</button>
+
+      <!-- Trust Badges -->
+      <div class="pd-trust">
+        <div class="pd-trust-item"><span class="icon">🚚</span> Free Delivery above ₹2,999</div>
+        <div class="pd-trust-item"><span class="icon">🔄</span> 7-Day Easy Returns</div>
+        <div class="pd-trust-item"><span class="icon">🔒</span> 100% Secure Payments</div>
+        <div class="pd-trust-item"><span class="icon">🏷️</span> Authentic Designer Piece</div>
+      </div>
+
+      <!-- Pincode checker -->
+      <p class="pd-option-label" style="margin-bottom: 10px;">Check Delivery</p>
+      <div class="pd-pincode-check">
+        <input type="text" id="pincode-input" placeholder="Enter PIN code" maxlength="6">
+        <button class="pd-pincode-btn" id="pincode-check-btn">Check</button>
+      </div>
+      <p class="pd-pincode-result" id="pincode-result"></p>
+
+      <div class="pd-divider"></div>
+
+      <!-- Quick details -->
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:12px; color:var(--muted); display:flex; gap:8px;">
+          <span style="color:var(--text); font-weight:500; min-width:100px; text-transform:uppercase; letter-spacing:1px; font-size:10px;">SKU</span>
+          <span id="pd-sku">LD-XXXXX</span>
+        </div>
+        <div style="font-size:12px; color:var(--muted); display:flex; gap:8px;">
+          <span style="color:var(--text); font-weight:500; min-width:100px; text-transform:uppercase; letter-spacing:1px; font-size:10px;">Category</span>
+          <span id="pd-cat-detail">Designer Wear</span>
+        </div>
+        <div style="font-size:12px; color:var(--muted); display:flex; gap:8px;">
+          <span style="color:var(--text); font-weight:500; min-width:100px; text-transform:uppercase; letter-spacing:1px; font-size:10px;">Fabric</span>
+          <span id="pd-fabric">Premium Georgette</span>
+        </div>
+        <div style="font-size:12px; color:var(--muted); display:flex; gap:8px;">
+          <span style="color:var(--text); font-weight:500; min-width:100px; text-transform:uppercase; letter-spacing:1px; font-size:10px;">Work</span>
+          <span id="pd-work">Embroidered, Hand-finished</span>
+        </div>
+        <div style="font-size:12px; color:var(--muted); display:flex; gap:8px;">
+          <span style="color:var(--text); font-weight:500; min-width:100px; text-transform:uppercase; letter-spacing:1px; font-size:10px;">Occasion</span>
+          <span id="pd-occasion">Festive, Wedding</span>
+        </div>
+        <div style="font-size:12px; color:var(--muted); display:flex; gap:8px;">
+          <span style="color:var(--text); font-weight:500; min-width:100px; text-transform:uppercase; letter-spacing:1px; font-size:10px;">Availability</span>
+          <span style="color:#1a7a3c; font-weight:600;">✓ In Stock</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       TABS: Description / Size / Care / Shipping
+  ============================ -->
+  <div class="pd-tabs-section">
+    <div class="pd-tabs-nav">
+      <button class="pd-tab-btn active" data-tab="description">Description</button>
+      <button class="pd-tab-btn" data-tab="sizeguide" id="size-guide">Size Guide</button>
+      <button class="pd-tab-btn" data-tab="care">Care Instructions</button>
+      <button class="pd-tab-btn" data-tab="shipping">Shipping & Returns</button>
+    </div>
+
+    <!-- Description -->
+    <div class="pd-tab-panel active" id="tab-description">
+      <h4 id="desc-title">About This Piece</h4>
+      <p id="desc-text">This exquisitely crafted piece from Lakme Designers represents the pinnacle of traditional Indian craftsmanship meeting contemporary design sensibilities. Each garment is individually hand-finished by our master artisans with meticulous attention to detail.</p>
+      <p>The ensemble features premium quality fabric with intricate embroidery work that celebrates India's rich textile heritage. Perfect for festive occasions, weddings, and celebrations, this piece will make you the centre of attention wherever you go.</p>
+      <p>The flowing silhouette is designed to be ultra-flattering for all body types, offering both comfort and elegance. The colour palette has been carefully curated to complement Indian skin tones beautifully.</p>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:24px;">
+        <div style="background:var(--blush); padding:20px; border-left:3px solid var(--gold);">
+          <div style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Fabric</div>
+          <div style="font-size:14px; color:var(--text);" id="desc-fabric">Premium Georgette</div>
+        </div>
+        <div style="background:var(--blush); padding:20px; border-left:3px solid var(--accent);">
+          <div style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Set Includes</div>
+          <div style="font-size:14px; color:var(--text);">Kurta + Bottom + Dupatta</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Size Guide -->
+    <div class="pd-tab-panel" id="tab-sizeguide">
+      <h4>Size Chart (in inches)</h4>
+      <p>Measure your body and match the closest size below. We recommend going one size up for a relaxed fit.</p>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Chest</th>
+            <th>Waist</th>
+            <th>Hip</th>
+            <th>Length (Kurta)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>XS</td><td>32</td><td>26</td><td>34</td><td>50</td></tr>
+          <tr><td>S</td><td>34</td><td>28</td><td>36</td><td>51</td></tr>
+          <tr><td>M</td><td>36</td><td>30</td><td>38</td><td>52</td></tr>
+          <tr><td>L</td><td>38</td><td>32</td><td>40</td><td>53</td></tr>
+          <tr><td>XL</td><td>40</td><td>34</td><td>42</td><td>54</td></tr>
+          <tr><td>XXL</td><td>42</td><td>36</td><td>44</td><td>55</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px; color:var(--muted);">* All measurements are in inches. Add 1–2 inches to body measurements for a comfortable fit. For custom sizing, contact us on WhatsApp: <a href="https://wa.me/919876543210" style="color:var(--accent)">+91 98765 43210</a></p>
+    </div>
+
+    <!-- Care -->
+    <div class="pd-tab-panel" id="tab-care">
+      <h4>Care Instructions</h4>
+      <p>To preserve the beauty and longevity of this garment, please follow these care instructions carefully:</p>
+      <ul class="care-list">
+        <li>Dry clean only for embroidered garments</li>
+        <li>Hand wash separately in cold water with mild detergent for plain fabrics</li>
+        <li>Do not wring or twist — gently squeeze out excess water</li>
+        <li>Dry in shade away from direct sunlight to prevent colour fading</li>
+        <li>Iron on reverse side using a low-temperature setting</li>
+        <li>Store in a cool, dry place in the muslin bag provided</li>
+        <li>Avoid contact with perfume, deodorant, and cosmetics</li>
+        <li>Keep away from sharp jewellery to prevent snags in embroidery</li>
+      </ul>
+    </div>
+
+    <!-- Shipping -->
+    <div class="pd-tab-panel" id="tab-shipping">
+      <h4>Shipping Policy</h4>
+      <p><strong>Standard Shipping:</strong> 5–7 business days across India. Free for orders above ₹2,999. ₹99 flat for orders below.</p>
+      <p><strong>Express Shipping:</strong> 2–3 business days. ₹199 flat. Available for select pin codes.</p>
+      <p><strong>International Orders:</strong> Please WhatsApp us at <a href="https://wa.me/919876543210" style="color:var(--accent)">+91 98765 43210</a> to arrange international shipping. We ship to USA, UK, Canada, UAE, Singapore & more.</p>
+      <h4 style="margin-top:24px">Returns & Exchanges</h4>
+      <p>We accept returns within <strong>7 days</strong> of delivery for items in original, unused condition with tags intact.</p>
+      <ul class="care-list">
+        <li>Initiate return via WhatsApp with order ID and photos</li>
+        <li>Customised / stitched garments are not eligible for return</li>
+        <li>Refunds are processed within 5–7 business days after receipt</li>
+        <li>Exchange for a different size available (subject to stock)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <section class="pd-related">
+    <div class="section-head">
+      <h2 class="section-title">You Might Also <em>Love</em></h2>
+      <a href="index.html" class="view-all">View All →</a>
+    </div>
+    <div class="product-grid" id="pd-related-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+  <script>
+    // ============================================================
+    //  PRODUCT DATA — matches data- attributes from index.html
+    // ============================================================
+    const PRODUCTS = {
+      dd692: {
+        id: "dd692", name: "DD692 — Manisha Premium Slit Anarkali with Skirt",
+        price: 5850, originalPrice: 7500, discount: 22,
+        emoji: "🪷", series: "Manisha Series",
+        category: "Anarkali", fabric: "Premium Georgette",
+        work: "Embroidered, Sequin border", occasion: "Festive, Party",
+        rating: 4.8, reviews: 124,
+        desc: "The Manisha Slit Anarkali is a stunning fusion of classic Anarkali silhouette and modern slit detailing. Crafted from premium Georgette fabric with intricate embroidery throughout.",
+        tag: "✦ Best Seller"
+      },
+      dd831: {
+        id: "dd831", name: "DD831 — Pradhanya Premium Designer Drapewear",
+        price: 8000, originalPrice: null, discount: null,
+        emoji: "🌸", series: "Pradhanya Series",
+        category: "Drapewear", fabric: "Premium Crepe",
+        work: "Handcrafted, Zardozi work", occasion: "Wedding, Reception",
+        rating: 4.9, reviews: 89,
+        desc: "The Pradhanya Drapewear redefines elegance with its fluid drape and intricate hand-finished Zardozi embroidery. A true heirloom piece for the modern bride.",
+        tag: "✦ New Arrival"
+      },
+      dd803: {
+        id: "dd803", name: "DD803 — Tanaira Premium Designer Drape Wear",
+        price: 9650, originalPrice: 11000, discount: 12,
+        emoji: "🌺", series: "Tanaira Series",
+        category: "Drapewear", fabric: "Premium Silk Georgette",
+        work: "Thread embroidery, Mirror work", occasion: "Festive, Wedding",
+        rating: 4.7, reviews: 67,
+        desc: "Tanaira Drapewear is an ode to traditional Indian artisanship—featuring delicate mirror work and intricate thread embroidery on premium Silk Georgette.",
+        tag: "✦ On Sale"
+      },
+      dd555: {
+        id: "dd555", name: "DD555 — Aashmika Violet Designer Lehanga",
+        price: 5500, originalPrice: null, discount: null,
+        emoji: "💜", series: "Aashmika Series",
+        category: "Lehanga", fabric: "Net with Inner",
+        work: "Sequin embellished, Floral motif", occasion: "Bridesmaid, Festive",
+        rating: 4.6, reviews: 203,
+        desc: "The Aashmika Violet Lehanga dazzles with its rich violet hue and sparkling sequin embellishments. A perfect choice for bridesmaids and festive celebrations.",
+        tag: "✦ Fan Favourite"
+      },
+      dd940: {
+        id: "dd940", name: "DD940 — Hridaya Premium Designer Anarkali",
+        price: 7850, originalPrice: null, discount: null,
+        emoji: "🌷", series: "Hridaya Series",
+        category: "Anarkali", fabric: "Premium Chiffon",
+        work: "Resham embroidery, Pearl detailing", occasion: "Wedding, Festive",
+        rating: 4.9, reviews: 41,
+        desc: "The Hridaya Anarkali embodies grace and femininity with its delicate Resham embroidery and lustrous pearl detailing on premium Chiffon.",
+        tag: "✦ New Arrival"
+      },
+      dd939: {
+        id: "dd939", name: "DD939 — Srishti Premium Tissue Lehanga",
+        price: 8500, originalPrice: null, discount: null,
+        emoji: "🎀", series: "Srishti Series",
+        category: "Lehanga", fabric: "Premium Tissue",
+        work: "Zari border, Stone work", occasion: "Bridal, Reception",
+        rating: 4.8, reviews: 56,
+        desc: "The Srishti Tissue Lehanga is a breathtaking bridal piece featuring opulent Zari borders and intricate stone work on its flowing tissue fabric.",
+        tag: "✦ Bridal Pick"
+      },
+      dd938: {
+        id: "dd938", name: "DD938 — Shivanya Premium Designer Drapewear",
+        price: 7550, originalPrice: null, discount: null,
+        emoji: "🌊", series: "Shivanya Series",
+        category: "Drapewear", fabric: "Lycra Crepe",
+        work: "Digital print, Embroidered border", occasion: "Party, Casual",
+        rating: 4.5, reviews: 32,
+        desc: "Shivanya Drapewear combines contemporary digital prints with an embroidered Georgette border, creating a look that's effortlessly chic.",
+        tag: "✦ New Arrival"
+      },
+      dd937: {
+        id: "dd937", name: "DD937 — Priya Series Premium Organza Butti 3-in-1",
+        price: 7850, originalPrice: null, discount: null,
+        emoji: "🪬", series: "Priya Series",
+        category: "Anarkali", fabric: "Premium Organza",
+        work: "Butti weave, Sequin finish", occasion: "Festive, Engagement",
+        rating: 4.7, reviews: 78,
+        desc: "The Priya Series 3-in-1 Organza Butti set offers ultimate versatility—wear it three different ways for three completely different looks.",
+        tag: "✦ Versatile Pick"
+      }
+    };
+
+    // ============================================================
+    //  INIT: read ?id= from URL
+    // ============================================================
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("id") || "dd692";
+    const product = PRODUCTS[productId] || PRODUCTS["dd692"];
+
+    // ============================================================
+    //  POPULATE PAGE
+    // ============================================================
+    document.getElementById("page-title").textContent = product.name + " — Lakme Designers";
+    document.getElementById("page-desc").content = product.desc;
+    document.getElementById("pd-title").textContent = product.name;
+    document.getElementById("pd-category-tag").textContent = product.tag;
+    document.getElementById("bc-category").textContent = product.category;
+    document.getElementById("bc-product").textContent = product.series;
+    document.getElementById("pd-series-label").textContent = product.series;
+    document.getElementById("pd-sku").textContent = "LD-" + product.id.toUpperCase();
+    document.getElementById("pd-fabric").textContent = product.fabric;
+    document.getElementById("pd-work").textContent = product.work;
+    document.getElementById("pd-occasion").textContent = product.occasion;
+    document.getElementById("pd-cat-detail").textContent = product.category;
+    document.getElementById("pd-rating-val").textContent = product.rating;
+    document.getElementById("desc-title").textContent = "About — " + product.series;
+    document.getElementById("desc-text").textContent = product.desc;
+    document.getElementById("desc-fabric").textContent = product.fabric;
+
+    // Dynamically update Open Graph / Twitter Card meta tags
+    const pageUrl = "https://www.lakmedesigners.in/product.html?id=" + product.id;
+    const ogDesc  = product.desc + " Price: ₹" + product.price.toLocaleString("en-IN") + ". Shop at Lakme Designers.";
+    const setMeta = (id, attr, val) => { const el = document.getElementById(id); if (el) el.setAttribute(attr, val); };
+    setMeta("page-canonical",   "href",    pageUrl);
+    setMeta("og-url",           "content", pageUrl);
+    setMeta("og-title",         "content", product.name + " — Lakme Designers");
+    setMeta("og-desc",          "content", ogDesc);
+    setMeta("og-price",         "content", String(product.price));
+    setMeta("tw-title",         "content", product.name + " — Lakme Designers");
+    setMeta("tw-desc",          "content", ogDesc);
+
+    // Update JSON-LD structured data
+    const jsonld = document.getElementById("product-jsonld");
+    if (jsonld) {
+      jsonld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": product.name,
+        "description": product.desc,
+        "sku": "LD-" + product.id.toUpperCase(),
+        "brand": { "@type": "Brand", "name": "Lakme Designers" },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "INR",
+          "price": product.price,
+          "availability": "https://schema.org/InStock",
+          "url": pageUrl,
+          "seller": { "@type": "Organization", "name": "Lakme Designers" }
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": product.rating,
+          "reviewCount": product.reviews
+        }
+      }, null, 2);
+    }
+
+    // Emoji
+    const emojiEl = document.getElementById("pd-main-emoji");
+    emojiEl.textContent = product.emoji;
+
+    // Thumbs
+    document.querySelectorAll(".pd-thumb").forEach(t => {
+      t.style.fontSize = "32px";
+      t.textContent = t.dataset.view === "detail" ? "🧵" : product.emoji;
+    });
+
+    // Price
+    function formatPrice(p) { return "₹" + p.toLocaleString("en-IN"); }
+    document.getElementById("pd-price-current").textContent = formatPrice(product.price);
+
+    if (product.originalPrice) {
+      document.getElementById("pd-price-original").textContent = formatPrice(product.originalPrice);
+      document.getElementById("pd-price-original").style.display = "inline";
+      document.getElementById("pd-price-saving").textContent = product.discount + "% OFF";
+      document.getElementById("pd-price-saving").style.display = "inline-block";
+    }
+
+    if (product.discount) {
+      const badge = document.getElementById("pd-discount-badge");
+      badge.textContent = product.discount + "% OFF";
+      badge.style.display = "inline-block";
+    }
+
+    // ============================================================
+    //  CART (localStorage)
+    // ============================================================
+    let cart = JSON.parse(localStorage.getItem("ld_cart") || "[]");
+
+    function saveCart() { localStorage.setItem("ld_cart", JSON.stringify(cart)); }
+
+    function getCount() { return cart.reduce((s, i) => s + i.qty, 0); }
+
+    function updateCartCount() {
+      document.getElementById("pd-cart-count").textContent = getCount();
+    }
+
+    updateCartCount();
+
+    function addToCartFromDetail() {
+      const qty = parseInt(document.getElementById("pd-qty-val").value);
+      const size = document.querySelector(".pd-size-btn.selected")?.dataset.size || "M";
+      const color = document.getElementById("pd-selected-color").textContent;
+      const itemId = product.id + "_" + size + "_" + color.replace(/\s/g,"");
+
+      const existing = cart.find(i => i.id === itemId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: itemId, name: product.name + " (" + size + " · " + color + ")", price: product.price, emoji: product.emoji, qty });
+      }
+      saveCart();
+      updateCartCount();
+      showToast("✦ Added to cart — " + size + " · " + color);
+    }
+
+    document.getElementById("pd-add-btn").addEventListener("click", addToCartFromDetail);
+
+    document.getElementById("pd-buy-btn").addEventListener("click", () => {
+      addToCartFromDetail();
+      window.location.href = "checkout.html";
+    });
+
+    // ============================================================
+    //  QUANTITY CONTROLS
+    // ============================================================
+    const qtyInput = document.getElementById("pd-qty-val");
+    document.getElementById("pd-qty-minus").addEventListener("click", () => {
+      if (parseInt(qtyInput.value) > 1) qtyInput.value = parseInt(qtyInput.value) - 1;
+    });
+    document.getElementById("pd-qty-plus").addEventListener("click", () => {
+      if (parseInt(qtyInput.value) < 10) qtyInput.value = parseInt(qtyInput.value) + 1;
+    });
+
+    // ============================================================
+    //  SIZE SELECTION
+    // ============================================================
+    document.querySelectorAll(".pd-size-btn:not(.out-of-stock)").forEach(btn => {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll(".pd-size-btn").forEach(b => b.classList.remove("selected"));
+        this.classList.add("selected");
+      });
+    });
+
+    // ============================================================
+    //  COLOR SELECTION
+    // ============================================================
+    document.querySelectorAll(".pd-color-btn").forEach(btn => {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll(".pd-color-btn").forEach(b => b.classList.remove("selected"));
+        this.classList.add("selected");
+        document.getElementById("pd-selected-color").textContent = this.dataset.color;
+      });
+    });
+
+    // ============================================================
+    //  WISHLIST
+    // ============================================================
+    let wishlist = JSON.parse(localStorage.getItem("ld_wishlist") || "[]");
+    const wishBtn = document.getElementById("pd-wishlist-btn");
+
+    if (wishlist.includes(product.id)) {
+      wishBtn.textContent = "♥";
+      wishBtn.classList.add("wishlisted");
+    }
+
+    wishBtn.addEventListener("click", () => {
+      const isWished = wishBtn.classList.toggle("wishlisted");
+      wishBtn.textContent = isWished ? "♥" : "♡";
+      if (isWished) {
+        if (!wishlist.includes(product.id)) wishlist.push(product.id);
+        showToast("♥ Added to Wishlist");
+      } else {
+        wishlist = wishlist.filter(w => w !== product.id);
+        showToast("♡ Removed from Wishlist");
+      }
+      localStorage.setItem("ld_wishlist", JSON.stringify(wishlist));
+    });
+
+    // ============================================================
+    //  THUMBNAIL NAVIGATION
+    // ============================================================
+    document.querySelectorAll(".pd-thumb").forEach(th => {
+      th.addEventListener("click", function() {
+        document.querySelectorAll(".pd-thumb").forEach(t => t.classList.remove("active"));
+        this.classList.add("active");
+      });
+    });
+
+    // ============================================================
+    //  TABS
+    // ============================================================
+    document.querySelectorAll(".pd-tab-btn").forEach(btn => {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll(".pd-tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".pd-tab-panel").forEach(p => p.classList.remove("active"));
+        this.classList.add("active");
+        document.getElementById("tab-" + this.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Size guide link
+    document.getElementById("size-guide-trigger").addEventListener("click", e => {
+      e.preventDefault();
+      document.querySelectorAll(".pd-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".pd-tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector('[data-tab="sizeguide"]').classList.add("active");
+      document.getElementById("tab-sizeguide").classList.add("active");
+      document.getElementById("size-guide").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // ============================================================
+    //  PINCODE CHECKER
+    // ============================================================
+    document.getElementById("pincode-check-btn").addEventListener("click", () => {
+      const pin = document.getElementById("pincode-input").value.trim();
+      const result = document.getElementById("pincode-result");
+      if (!/^\d{6}$/.test(pin)) {
+        result.textContent = "Please enter a valid 6-digit PIN code.";
+        result.className = "pd-pincode-result";
+        return;
+      }
+      result.textContent = "⏳ Checking...";
+      setTimeout(() => {
+        const deliveryDays = (Math.floor(Math.random() * 3) + 4);
+        result.textContent = `✓ Delivery available! Estimated in ${deliveryDays} business days.`;
+        result.className = "pd-pincode-result ok";
+      }, 800);
+    });
+
+    // ============================================================
+    //  COPY LINK
+    // ============================================================
+    document.getElementById("copy-link-btn").addEventListener("click", e => {
+      e.preventDefault();
+      navigator.clipboard.writeText(window.location.href).then(() => showToast("🔗 Link copied to clipboard!"));
+    });
+
+    // ============================================================
+    //  TOAST
+    // ============================================================
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
+    }
+
+    // ============================================================
+    //  RELATED PRODUCTS
+    // ============================================================
+    const related = Object.values(PRODUCTS).filter(p => p.id !== product.id).slice(0, 4);
+    const relatedGrid = document.getElementById("pd-related-grid");
+
+    related.forEach(p => {
+      const card = document.createElement("a");
+      card.href = "product.html?id=" + p.id;
+      card.className = "product-card";
+      card.style.textDecoration = "none";
+      card.innerHTML = `
+        <div class="product-img">
+          <div class="product-img-placeholder" style="font-size:64px">${p.emoji}<span>${p.series}</span></div>
+          ${p.discount ? `<div class="product-badge">${p.discount}% OFF</div>` : ""}
+        </div>
+        <div class="product-info">
+          <p class="product-name">${p.name}</p>
+          <div class="product-price">
+            <span class="price-current">${formatPrice(p.price)}</span>
+            ${p.originalPrice ? `<span class="price-original">${formatPrice(p.originalPrice)}</span>` : ""}
+          </div>
+        </div>
+      `;
+      relatedGrid.appendChild(card);
+    });
+
+    // Scroll animations for related
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = `heroFadeIn 0.6s ease ${i * 0.08}s both`;
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".product-card").forEach(c => observer.observe(c));
+  </script>
+
+  <!-- ============================================================
+       SIZE GUIDE MODAL
+       Opens on "📏 Size Guide" link click
+  ============================================================ -->
+  <div class="sgm-overlay" id="sgm-overlay" role="dialog" aria-modal="true" aria-labelledby="sgm-heading">
+
+    <!-- Backdrop (click to close) -->
+    <div class="sgm-backdrop" id="sgm-backdrop"></div>
+
+    <!-- Sliding panel -->
+    <div class="sgm-panel">
+
+      <!-- Header -->
+      <div class="sgm-header">
+        <div class="sgm-header-left">
+          <span class="sgm-icon">📏</span>
+          <div>
+            <h2 class="sgm-title" id="sgm-heading">Size Guide</h2>
+            <p class="sgm-subtitle">All measurements in inches</p>
+          </div>
+        </div>
+        <button class="sgm-close" id="sgm-close" aria-label="Close Size Guide">✕</button>
+      </div>
+
+      <!-- Category tabs inside modal -->
+      <div class="sgm-tabs">
+        <button class="sgm-tab active" data-sgm-tab="anarkali">Anarkali / Kurti</button>
+        <button class="sgm-tab"        data-sgm-tab="lehanga" >Lehanga / Skirt</button>
+        <button class="sgm-tab"        data-sgm-tab="drape"   >Drapewear</button>
+      </div>
+
+      <!-- Scrollable body -->
+      <div class="sgm-body">
+
+        <!-- ── Anarkali Tab ─────────────────────────────────── -->
+        <div class="sgm-pane active" id="sgm-pane-anarkali">
+          <p class="sgm-note">Measure over your undergarments without pulling the tape too tight. Add 1–2 inches for comfort.</p>
+          <div class="sgm-table-wrap">
+            <table class="sgm-table">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Bust</th>
+                  <th>Waist</th>
+                  <th>Hip</th>
+                  <th>Kurta Length</th>
+                  <th>Sleeve</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>XS</td><td>32</td><td>26</td><td>34</td><td>50"</td><td>22"</td></tr>
+                <tr><td>S</td> <td>34</td><td>28</td><td>36</td><td>51"</td><td>22.5"</td></tr>
+                <tr class="sgm-row-highlight"><td>M</td> <td>36</td><td>30</td><td>38</td><td>52"</td><td>23"</td></tr>
+                <tr class="sgm-row-highlight"><td>L</td> <td>38</td><td>32</td><td>40</td><td>53"</td><td>23.5"</td></tr>
+                <tr><td>XL</td><td>40</td><td>34</td><td>42</td><td>54"</td><td>24"</td></tr>
+                <tr><td>XXL</td><td>42</td><td>36</td><td>44</td><td>55"</td><td>24.5"</td></tr>
+                <tr><td>3XL</td><td>44</td><td>38</td><td>46</td><td>56"</td><td>25"</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sgm-tip">💡 <strong>Most popular:</strong> M & L highlighted above — these cover 70% of our customers.</p>
+        </div>
+
+        <!-- ── Lehanga Tab ──────────────────────────────────── -->
+        <div class="sgm-pane" id="sgm-pane-lehanga">
+          <p class="sgm-note">For lehengas, the waist and hip measurements are most important. The skirt length can be customised.</p>
+          <div class="sgm-table-wrap">
+            <table class="sgm-table">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Waist</th>
+                  <th>Hip</th>
+                  <th>Skirt Length</th>
+                  <th>Blouse Bust</th>
+                  <th>Blouse Length</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>XS</td><td>24–26</td><td>34–36</td><td>40"</td><td>32</td><td>13"</td></tr>
+                <tr><td>S</td> <td>26–28</td><td>36–38</td><td>41"</td><td>34</td><td>13.5"</td></tr>
+                <tr class="sgm-row-highlight"><td>M</td> <td>28–30</td><td>38–40</td><td>42"</td><td>36</td><td>14"</td></tr>
+                <tr class="sgm-row-highlight"><td>L</td> <td>30–32</td><td>40–42</td><td>43"</td><td>38</td><td>14.5"</td></tr>
+                <tr><td>XL</td><td>32–34</td><td>42–44</td><td>44"</td><td>40</td><td>15"</td></tr>
+                <tr><td>XXL</td><td>34–36</td><td>44–46</td><td>45"</td><td>42</td><td>15.5"</td></tr>
+                <tr><td>3XL</td><td>36–38</td><td>46–48</td><td>46"</td><td>44</td><td>16"</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sgm-tip">✂️ <strong>Custom length available:</strong> WhatsApp us for free alteration on skirt length within 1 week of delivery.</p>
+        </div>
+
+        <!-- ── Drapewear Tab ────────────────────────────────── -->
+        <div class="sgm-pane" id="sgm-pane-drape">
+          <p class="sgm-note">Drapewear is designed with a free-size drape panel. For the fitted inner, use the measurements below.</p>
+          <div class="sgm-table-wrap">
+            <table class="sgm-table">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Bust</th>
+                  <th>Waist</th>
+                  <th>Hip</th>
+                  <th>Total Length</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>XS–S</td> <td>32–34</td><td>26–28</td><td>34–36</td><td>54"</td></tr>
+                <tr class="sgm-row-highlight"><td>M–L</td>  <td>36–38</td><td>30–32</td><td>38–40</td><td>55"</td></tr>
+                <tr><td>XL–XXL</td><td>40–42</td><td>34–36</td><td>42–44</td><td>56"</td></tr>
+                <tr><td>3XL+</td> <td>44+</td>  <td>38+</td>  <td>46+</td>  <td>Custom</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sgm-tip">🌊 <strong>Free-flowing drape panel</strong> adjusts to all figures — the fitted inner is the key measurement.</p>
+        </div>
+
+        <!-- ── How to Measure (always visible) ─────────────── -->
+        <div class="sgm-how-to">
+          <h3 class="sgm-how-title">📐 How to Measure</h3>
+          <div class="sgm-measure-grid">
+            <div class="sgm-measure-item">
+              <div class="sgm-measure-icon">👙</div>
+              <div class="sgm-measure-name">Bust</div>
+              <p class="sgm-measure-desc">Measure around the fullest part of your chest, keeping the tape parallel to the floor.</p>
+            </div>
+            <div class="sgm-measure-item">
+              <div class="sgm-measure-icon">〰️</div>
+              <div class="sgm-measure-name">Waist</div>
+              <p class="sgm-measure-desc">Measure around your natural waistline — the narrowest part of your torso.</p>
+            </div>
+            <div class="sgm-measure-item">
+              <div class="sgm-measure-icon">🍑</div>
+              <div class="sgm-measure-name">Hip</div>
+              <p class="sgm-measure-desc">Measure around the fullest part of your hips, about 7–9 inches below your waist.</p>
+            </div>
+            <div class="sgm-measure-item">
+              <div class="sgm-measure-icon">📏</div>
+              <div class="sgm-measure-name">Length</div>
+              <p class="sgm-measure-desc">Measure from the top of your shoulder down to where you want the garment to end.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Custom Sizing CTA ─────────────────────────────── -->
+        <div class="sgm-custom-cta">
+          <div class="sgm-custom-left">
+            <p class="sgm-custom-title">Need Custom Sizing?</p>
+            <p class="sgm-custom-desc">We offer free alterations within 7 days. For bespoke stitching, contact us on WhatsApp.</p>
+          </div>
+          <a href="https://wa.me/918807206188" target="_blank" class="sgm-whatsapp-btn">💬 WhatsApp Us</a>
+        </div>
+
+      </div><!-- /sgm-body -->
+    </div><!-- /sgm-panel -->
+  </div><!-- /sgm-overlay -->
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+        <p class="footer-desc" style="color:rgba(255,255,255,0.7)">Premium ethnic wear for the modern Indian woman. Crafted with love, delivered with care — Anarkalis, Lehengas, Kurtis & more.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="return-policy.html">Return Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Lakme Designers. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Size Guide Modal JS (must run after modal HTML exists in DOM) -->
+  <script>
+    (function() {
+      const sgmOverlay  = document.getElementById("sgm-overlay");
+      const sgmClose    = document.getElementById("sgm-close");
+      const sgmBackdrop = document.getElementById("sgm-backdrop");
+      const sgmTabs     = document.querySelectorAll(".sgm-tab");
+      const sgmPanes    = document.querySelectorAll(".sgm-pane");
+
+      function openSGM(targetTab) {
+        sgmOverlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        sgmOverlay.setAttribute("aria-hidden", "false");
+        if (targetTab) switchSGMTab(targetTab);
+        // Focus close button
+        setTimeout(() => sgmClose?.focus(), 50);
+      }
+
+      function closeSGM() {
+        sgmOverlay.classList.remove("open");
+        document.body.style.overflow = "";
+        sgmOverlay.setAttribute("aria-hidden", "true");
+        document.getElementById("size-guide-trigger")?.focus();
+      }
+
+      function switchSGMTab(tabKey) {
+        sgmTabs.forEach(t => t.classList.toggle("active", t.dataset.sgmTab === tabKey));
+        sgmPanes.forEach(p => p.classList.toggle("active", p.id === "sgm-pane-" + tabKey));
+      }
+
+      // "📏 Size Guide" link trigger
+      document.getElementById("size-guide-trigger")?.addEventListener("click", function(e) {
+        e.preventDefault();
+        const catEl = document.getElementById("pd-category-tag");
+        const cat   = (catEl?.textContent || "").toLowerCase();
+        let tab = "anarkali";
+        if (cat.includes("lehang")) tab = "lehanga";
+        if (cat.includes("drape") || cat.includes("saree")) tab = "drape";
+        openSGM(tab);
+      });
+
+      // "Size Guide" tab in product detail section also opens modal
+      document.querySelector('[data-tab="sizeguide"]')?.addEventListener("click", function(e) {
+        e.stopPropagation();
+        openSGM("anarkali");
+      });
+
+      // Close via ✕ button
+      sgmClose?.addEventListener("click", closeSGM);
+
+      // Close via backdrop click
+      sgmBackdrop?.addEventListener("click", closeSGM);
+
+      // Close via Escape
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape" && sgmOverlay.classList.contains("open")) closeSGM();
+      });
+
+      // Internal tab switching
+      sgmTabs.forEach(function(tab) {
+        tab.addEventListener("click", function() { switchSGMTab(this.dataset.sgmTab); });
+      });
+
+      // Accessibility: focus trap
+      sgmOverlay?.addEventListener("keydown", function(e) {
+        if (e.key !== "Tab") return;
+        const focusable = Array.from(sgmOverlay.querySelectorAll(
+          'button:not([disabled]), a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        ));
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last  = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    })();
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Account Link State
+      if (localStorage.getItem("ld_user")) {
+        const accLink = document.getElementById("topbar-account-link");
+        if (accLink) accLink.textContent = "My Account";
+      }
+
+      const toast = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      // Sync Cart Count Utility
+      function syncCartCounts() {
+        const cart = JSON.parse(localStorage.getItem("ld_cart") || "[]");
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.querySelectorAll("#cart-count, #pd-cart-count, #cart-count-sidebar").forEach(el => {
+          if (el) el.textContent = totalItems;
+        });
+      }
+      syncCartCounts();
+
+      // Product State
+      // Currently hardcoding ID/Name based on DOM, in a real app this comes from DB
+      const PRODUCT_ID = "dd831"; // specific to this page
+      const PRODUCT_NAME = document.getElementById("pd-title").innerText || "DD831 — Pradhanya Premium Designer Drapewear";
+      const PRODUCT_PRICE = parseInt(document.getElementById("pd-price-current").innerText.replace(/[^0-9]/g, "")) || 8000;
+      const PRODUCT_EMOJI = "🌸"; 
+      
+      let selectedSize = document.querySelector(".pd-size-btn.selected")?.dataset.size || null;
+      let selectedColor = document.querySelector(".pd-color-btn.selected")?.dataset.color || null;
+
+      // 2. Size Selector
+      const sizeBtns = document.querySelectorAll(".pd-size-btn:not(.out-of-stock)");
+      sizeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          sizeBtns.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedSize = btn.dataset.size;
+        });
+      });
+
+      // 3. Color Swatch Selector
+      const colorBtns = document.querySelectorAll(".pd-color-btn");
+      const colorLabel = document.getElementById("pd-selected-color");
+      colorBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          colorBtns.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedColor = btn.dataset.color;
+          if (colorLabel) colorLabel.textContent = selectedColor;
+        });
+      });
+
+      // 4. Quantity Selector
+      const qtyMinus = document.getElementById("pd-qty-minus");
+      const qtyPlus = document.getElementById("pd-qty-plus");
+      const qtyInput = document.getElementById("pd-qty-val");
+      
+      if (qtyMinus && qtyPlus && qtyInput) {
+        qtyMinus.addEventListener("click", () => {
+          let v = parseInt(qtyInput.value) || 1;
+          if (v > 1) qtyInput.value = v - 1;
+        });
+        qtyPlus.addEventListener("click", () => {
+          let v = parseInt(qtyInput.value) || 1;
+          if (v < 10) qtyInput.value = v + 1;
+        });
+      }
+
+      // 5. Add to Cart
+      const addToCartBtn = document.getElementById("pd-add-btn");
+      if (addToCartBtn) {
+        addToCartBtn.addEventListener("click", () => {
+          if (!selectedSize) {
+            showToast("⚠️ Please select a size");
+            return;
+          }
+          if (!selectedColor) {
+            showToast("⚠️ Please select a color");
+            return;
+          }
+
+          let qty = parseInt(qtyInput.value) || 1;
+          const cart = JSON.parse(localStorage.getItem("ld_cart") || "[]");
+          
+          // Check if item with same id, size, and color exists
+          const existingIdx = cart.findIndex(i => i.id === PRODUCT_ID && i.size === selectedSize && i.color === selectedColor);
+          if (existingIdx >= 0) {
+            cart[existingIdx].quantity += qty;
+          } else {
+            cart.push({
+              id: PRODUCT_ID,
+              name: PRODUCT_NAME,
+              price: PRODUCT_PRICE,
+              quantity: qty,
+              size: selectedSize,
+              color: selectedColor,
+              emoji: PRODUCT_EMOJI
+            });
+          }
+          
+          localStorage.setItem("ld_cart", JSON.stringify(cart));
+          syncCartCounts();
+          showToast("✨ Added to cart!");
+        });
+      }
+
+      // 6. Pincode Checker
+      const pinBtn = document.getElementById("pincode-check-btn");
+      const pinInput = document.getElementById("pincode-input");
+      const pinRes = document.getElementById("pincode-result");
+      
+      if (pinBtn && pinInput && pinRes) {
+        pinBtn.addEventListener("click", () => {
+          const val = pinInput.value.trim();
+          if (/^\\d{6}$/.test(val)) {
+            pinRes.textContent = "✓ Delivery available in 3-5 days";
+            pinRes.className = "pd-pincode-result ok";
+          } else {
+            pinRes.textContent = "✗ Delivery not available for this PIN code";
+            pinRes.className = "pd-pincode-result";
+            pinRes.style.color = "#8b2635";
+          }
+        });
+      }
+
+      // 7. Wishlist Toggle
+      const wishBtn = document.getElementById("pd-wishlist-btn");
+      function syncWishlistUI() {
+        if (!wishBtn) return;
+        const wl = JSON.parse(localStorage.getItem("ld_wishlist") || "[]");
+        if (wl.includes(PRODUCT_ID)) {
+          wishBtn.textContent = "♥";
+          wishBtn.style.color = "var(--gold)";
+        } else {
+          wishBtn.textContent = "♡";
+          wishBtn.style.color = "";
+        }
+      }
+      
+      if (wishBtn) {
+        syncWishlistUI();
+        wishBtn.addEventListener("click", () => {
+          let wl = JSON.parse(localStorage.getItem("ld_wishlist") || "[]");
+          if (wl.includes(PRODUCT_ID)) {
+            wl = wl.filter(id => id !== PRODUCT_ID);
+            showToast("♡ Removed from wishlist");
+          } else {
+            wl.push(PRODUCT_ID);
+            showToast("♥ Added to wishlist");
+          }
+          localStorage.setItem("ld_wishlist", JSON.stringify(wl));
+          syncWishlistUI();
+        });
+      }
+
+      // 8. Image Gallery
+      const thumbs = document.querySelectorAll(".pd-thumb");
+      const mainEmoji = document.getElementById("pd-main-emoji");
+      if (mainEmoji && thumbs.length > 0) {
+        thumbs.forEach(t => {
+          t.addEventListener("click", () => {
+            thumbs.forEach(x => x.classList.remove("active"));
+            t.classList.add("active");
+            mainEmoji.textContent = t.textContent;
+            
+            // tiny animate hop
+            mainEmoji.style.transform = "scale(0.9)";
+            setTimeout(() => { mainEmoji.style.transform = "scale(1)"; }, 150);
+          });
+        });
+      }
+    });
+  </script>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+        <p class="footer-desc" style="color:rgba(255,255,255,0.7)">Premium ethnic wear for the modern Indian woman. Crafted with love, delivered with care — Anarkalis, Lehengas, Kurtis & more.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="return-policy.html">Return Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Lakme Designers. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

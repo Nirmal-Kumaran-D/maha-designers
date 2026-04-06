@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sitemap.xml — Lakme Designers
+  Submit this file to Google Search Console:
+  https://search.google.com/search-console
+  and Bing Webmaster Tools: https://www.bing.com/webmasters
+
+  Regenerate this file whenever new products / pages are added.
+  Last generated: 2026-04-03
+-->
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+
+  <!-- ======================================================
+       HOMEPAGE
+  ====================================================== -->
+  <url>
+    <loc>https://www.lakmedesigners.in/</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- ======================================================
+       PRODUCT DETAIL PAGES
+       Add a new <url> block for every product you publish.
+  ====================================================== -->
+
+  <!-- DD692 — Manisha Premium Slit Anarkali with Skirt -->
+  <url>
+    <loc>https://www.lakmedesigners.in/product.html?id=dd692</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.lakmedesigners.in/images/products/dd692.jpg</image:loc>
+      <image:title>DD692 — Manisha Premium Slit Anarkali with Skirt</image:title>
+      <image:caption>Premium Georgette Anarkali with 22% off — Lakme Designers</image:caption>
+    </image:image>
+  </url>
+
+  <!-- DD831 — Pradhanya Premium Designer Drapewear -->
+  <url>
+    <loc>https://www.lakmedesigners.in/product.html?id=dd831</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.lakmedesigners.in/images/products/dd831.jpg</image:loc>
+      <image:title>DD831 — Pradhanya Premium Designer Drapewear</image:title>
+      <image:caption>Hand-finished Zardozi Drapewear — Lakme Designers</image:caption>
+    </image:image>
+  </url>
+
+  <!-- DD803 — Tanaira Premium Designer Drape Wear -->
+  <url>
+    <loc>https://www.lakmedesigners.in/product.html?id=dd803</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.lakmedesigners.in/images/products/dd803.jpg</image:loc>
+      <image:title>DD803 — Tanaira Premium Designer Drape Wear</image:title>
+      <image:caption>Silk Georgette Drape Wear with Mirror Work — Lakme Designers</image:caption>
+    </image:image>
+  </url>
+
+  <!-- DD555 — Aashmika Violet Designer Lehanga -->
+  <url>
+    <loc>https://www.lakmedesigners.in/product.html?id=dd555</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.lakmedesigners.in/images/products/dd555.jpg</image:loc>
+      <image:title>DD555 — Aashmika Violet Designer Lehanga</image:title>
+      <image:caption>Sequin Embellished Violet Lehanga — Lakme Designers</image:caption>
+    </image:image>
+  </url>
+
+  <!-- DD940 — Hridaya Premium Designer Anarkali -->
+  <url>
+    <loc>https://www.lakmedesigners.in/product.html?id=dd940</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.lakmedesigners.in/images/products/dd940.jpg</image:loc>
+      <image:title>DD940 — Hridaya Premium Designer Anarkali</image:title>
+      <image:caption>Pearl Detailed Chiffon Anarkali — Lakme Designers</image:caption>
+    </image:image>
+  </url>
+
+  <!-- DD939 — Srishti Premium Tissue Lehanga -->
+  <url>
+    <loc>https://www.lakmedesigners.in/product.html?id=dd939</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.lakmedesigners.in/images/products/dd939.jpg</image:loc>
+      <image:title>DD939 — Srishti Premium Tissue Lehanga</image:title>
+      <image:caption>Zari Border Bridal Tissue Lehanga — Lakme Designers</image:caption>
+    </image:image>
+  </url>
+
+  <!-- DD938 — Shivanya Premium Designer Drapewear -->
+  <url>
+    <loc>https://www.lakmedesigners.in/product.html?id=dd938</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.lakmedesigners.in/images/products/dd938.jpg</image:loc>
+      <image:title>DD938 — Shivanya Premium Designer Drapewear</image:title>
+      <image:caption>Digital Print Drapewear with Embroidered Border — Lakme Designers</image:caption>
+    </image:image>
+  </url>
+
+  <!-- DD937 — Priya Series Premium Organza Butti 3-in-1 -->
+  <url>
+    <loc>https://www.lakmedesigners.in/product.html?id=dd937</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.lakmedesigners.in/images/products/dd937.jpg</image:loc>
+      <image:title>DD937 — Priya Series Premium Organza Butti 3-in-1</image:title>
+      <image:caption>3-in-1 Versatile Organza Butti Anarkali — Lakme Designers</image:caption>
+    </image:image>
+  </url>
+
+</urlset>

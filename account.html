@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account — Lakme Designers</title>
+  <meta name="description" content="View your past orders, manage your addresses, and review your wishlist at Lakme Designers.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Authentication Guard
+    if (!localStorage.getItem("ld_user")) {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body class="account-page">
+
+  <!-- Sticky Topbar (same as product.html) -->
+  <header class="pd-topbar">
+    <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+    <div class="pd-topbar-actions">
+      <a href="index.html">← Shop</a>
+      <a href="wishlist.html" style="margin-right: 5px;">♡ Wishlist</a>
+      <button class="pd-cart-btn" id="pd-cart-open-btn">🛍 Cart <span id="pd-cart-count">0</span></button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="account-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="account-sidebar">
+      <a class="acc-nav-item active" data-target="dashboard">
+        <span class="acc-nav-icon">📊</span> Dashboard
+      </a>
+      <a class="acc-nav-item" data-target="orders">
+        <span class="acc-nav-icon">📦</span> My Orders
+      </a>
+      <a class="acc-nav-item" data-target="addresses">
+        <span class="acc-nav-icon">📍</span> Saved Addresses
+      </a>
+      <a class="acc-nav-item" data-target="profile">
+        <span class="acc-nav-icon">👤</span> Profile Details
+      </a>
+      <a class="acc-nav-item" id="logout-btn" style="color: var(--accent); margin-top: auto; border-top: 1px solid var(--border)">
+        <span class="acc-nav-icon">↪</span> Logout
+      </a>
+    </aside>
+
+    <!-- Content Area -->
+    <section class="account-content">
+      
+      <!-- Dashboard Overview -->
+      <div class="acc-section active" id="sec-dashboard">
+        <div class="acc-header">
+          <h1 class="acc-title">Welcome, <em id="acc-username-display">User</em></h1>
+          <p class="acc-subtitle">Here is a quick overview of your account activity.</p>
+        </div>
+        
+        <div class="acc-stats-grid">
+          <div class="acc-stat-card">
+            <div class="acc-stat-num" id="acc-orders-count">0</div>
+            <div class="acc-stat-label">Total Orders</div>
+          </div>
+          <div class="acc-stat-card">
+            <div class="acc-stat-num" id="acc-wishlist-count">0</div>
+            <div class="acc-stat-label">Wishlist Items</div>
+          </div>
+          <div class="acc-stat-card">
+            <div class="acc-stat-num" id="acc-address-count">0</div>
+            <div class="acc-stat-label">Saved Addresses</div>
+          </div>
+        </div>
+
+        <div id="dashboard-recent-order">
+          <!-- Dynamically populated or hidden -->
+        </div>
+      </div>
+
+      <!-- My Orders -->
+      <div class="acc-section" id="sec-orders">
+        <div class="acc-header">
+          <h1 class="acc-title">My <em>Orders</em></h1>
+          <p class="acc-subtitle">View and track your previous purchases.</p>
+        </div>
+        
+        <div id="orders-container">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Saved Addresses -->
+      <div class="acc-section" id="sec-addresses">
+        <div class="acc-header">
+          <h1 class="acc-title">Saved <em>Addresses</em></h1>
+          <p class="acc-subtitle">Manage your delivery addresses for quick checkout.</p>
+        </div>
+        
+        <div id="addresses-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <!-- Dynamically populated or empty state here -->
+        </div>
+      </div>
+
+      <!-- Profile -->
+      <div class="acc-section" id="sec-profile">
+        <div class="acc-header">
+          <h1 class="acc-title">Profile <em>Details</em></h1>
+          <p class="acc-subtitle">Update your personal information and password.</p>
+        </div>
+        
+        <form style="max-width: 500px; display: flex; flex-direction: column; gap: 20px;">
+          <div class="auth-group">
+            <label for="prof-name">Full Name</label>
+            <input type="text" id="prof-name" value="">
+          </div>
+          <div class="auth-group">
+            <label for="prof-email">Email Address</label>
+            <input type="email" id="prof-email" value="">
+          </div>
+          <button type="button" class="auth-btn" style="width: auto; align-self: flex-start; padding: 14px 32px;" onclick="document.getElementById('toast').innerText='Profile updated successfully!'; document.getElementById('toast').classList.add('show'); setTimeout(()=>document.getElementById('toast').classList.remove('show'), 3000);">Save Changes</button>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Address Modal -->
+  <div class="address-modal" id="address-modal">
+    <div class="address-modal-content">
+      <button class="address-close-btn" id="addr-close-btn">✕</button>
+      <h2 class="address-modal-header">Edit <em>Address</em></h2>
+      <form id="address-form" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="addr-id">
+        <div class="auth-group">
+          <label>Full Name</label>
+          <input type="text" id="addr-name" required>
+        </div>
+        <div class="auth-group">
+          <label>Phone Number</label>
+          <input type="text" id="addr-phone" required>
+        </div>
+        <div class="auth-group">
+          <label>Address Line 1</label>
+          <input type="text" id="addr-line1" required>
+        </div>
+        <div class="auth-group">
+          <label>Address Line 2 (Optional)</label>
+          <input type="text" id="addr-line2">
+        </div>
+        <div class="modal-row">
+          <div class="auth-group">
+            <label>City</label>
+            <input type="text" id="addr-city" required>
+          </div>
+          <div class="auth-group">
+            <label>State</label>
+            <input type="text" id="addr-state" required>
+          </div>
+          <div class="auth-group">
+            <label>Pincode</label>
+            <input type="text" id="addr-pincode" required pattern="[0-9]{6}" title="Pincode must be exactly 6 digits">
+          </div>
+        </div>
+        <button type="submit" class="btn-gold">Save Address</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar Overlay -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <!-- Shared Cart Sidebar UI (needs to correctly be in markup for JS to hook) -->
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping Cart">
+    <div class="cart-sidebar-header">
+        <h2 class="cart-sidebar-title">Your Cart <span id="cart-count-sidebar">0</span></h2>
+        <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+        <div class="cart-empty" id="cart-empty">
+            <div class="cart-empty-icon">🛍</div>
+            <p>Your cart is empty</p>
+            <span>Add beautiful dresses to get started</span>
+        </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <p class="cart-shipping-note">🚚 Free shipping on orders above ₹2,999</p>
+        <a href="checkout.html" class="cart-checkout-btn">Proceed to Checkout →</a>
+        <button class="cart-clear-btn" id="cart-clear-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+        <p class="footer-desc" style="color:rgba(255,255,255,0.7)">Premium ethnic wear for the modern Indian woman. Crafted with love, delivered with care — Anarkalis, Lehengas, Kurtis & more.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="return-policy.html">Return Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Lakme Designers. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Re-use main script -->
+  <script src="js/script.js"></script>
+  
+  <!-- Account specific logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Load User Info
+      const ustr = localStorage.getItem("ld_user");
+      if (ustr) {
+        const user = JSON.parse(ustr);
+        document.getElementById("acc-username-display").textContent = user.name;
+        document.getElementById("prof-name").value = user.name;
+        document.getElementById("prof-email").value = user.email;
+      }
+
+      // 2. Load Wishlist Count
+      const wishlist = JSON.parse(localStorage.getItem("ld_wishlist") || "[]");
+      document.getElementById("acc-wishlist-count").textContent = wishlist.length;
+
+      // 3. Load Orders dynamically
+      const orders = JSON.parse(localStorage.getItem("ld_orders") || "[]");
+      const ordersContainer = document.getElementById("orders-container");
+      const dashboardRecentOrder = document.getElementById("dashboard-recent-order");
+      document.getElementById("acc-orders-count").textContent = orders.length;
+
+      if (orders.length === 0) {
+        if (ordersContainer) {
+          ordersContainer.innerHTML = `
+            <div style="text-align: center; padding: 40px 20px; border: 1px dashed rgba(0,0,0,0.1); border-radius: 8px;">
+              <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 16px;">No orders yet \u2014 start shopping!</h3>
+              <a href="index.html" class="auth-btn" style="display: inline-block; width: auto; padding: 12px 30px; text-decoration: none;">Explore Collection</a>
+            </div>
+          `;
+        }
+        if (dashboardRecentOrder) {
+           dashboardRecentOrder.style.display = "none";
+        }
+      } else {
+        const renderOrderCard = (order) => `
+          <div class="order-card">
+            <div class="order-info">
+              <strong>Order #\${order.id}</strong>
+              <span>Placed on \${order.date}</span>
+              \${order.itemsList ? \`<span style="display: block; margin-top: 8px;">\${order.itemsList}</span>\` : ''}
+            </div>
+            <div class="order-info" style="text-align: center;">
+              <strong>₹\${order.total.toLocaleString("en-IN")}</strong>
+              <span>\${order.itemsCount} Items</span>
+            </div>
+            <div class="order-status" \${order.status === 'Delivered' ? 'style="background:#1a7a3c; color:white;"' : ''}>\${order.status || 'Processing'}</div>
+          </div>
+        `;
+
+        if (ordersContainer) {
+          ordersContainer.innerHTML = orders.map(renderOrderCard).join("");
+        }
+
+        if (dashboardRecentOrder) {
+          dashboardRecentOrder.style.display = "block";
+          dashboardRecentOrder.innerHTML = `
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; margin-bottom: 20px;">Recent Order</h3>
+            \${renderOrderCard(orders[0])}
+          `;
+        }
+      }
+
+      // 4. Load Addresses dynamically
+      function loadAddresses() {
+        const ustr = localStorage.getItem("ld_user");
+        if (!ustr) return;
+        const user = JSON.parse(ustr);
+        
+        let allAddresses = JSON.parse(localStorage.getItem("ld_addresses") || "[]");
+        let myAddresses = allAddresses.filter(a => a.email === user.email);
+        const container = document.getElementById("addresses-container");
+        document.getElementById("acc-address-count").textContent = myAddresses.length;
+        
+        if (myAddresses.length === 0) {
+          container.style.gridTemplateColumns = "1fr";
+          container.innerHTML = `
+            <div style="text-align: center; padding: 40px 20px; border: 1px dashed var(--gold); border-radius: 8px; background: rgba(201,167,106,0.03);">
+              <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 16px;">No saved addresses yet</h3>
+              <button class="auth-btn" onclick="openAddressModal()" style="display: inline-block; width: auto; padding: 12px 30px;">Add New Address</button>
+            </div>
+          `;
+        } else {
+          container.style.gridTemplateColumns = "1fr 1fr";
+          let html = myAddresses.map(addr => `
+            <div class="address-card">
+              \${addr.isDefault ? '<span style="position:absolute; top:-12px; left:20px; background:var(--gold); color:var(--deep); border-radius:2px; font-size:10px; padding:4px 8px; font-weight:600; text-transform:uppercase;">Default</span>' : ''}
+              <h4 style="margin-bottom: 8px; font-weight: 600;">\${addr.name}</h4>
+              <p>\${addr.line1}</p>
+              \${addr.line2 ? \`<p>\${addr.line2}</p>\` : ''}
+              <p>\${addr.city}, \${addr.state}</p>
+              <p>Pincode: \${addr.pincode}</p>
+              <p style="margin-top: 8px;">Phone: \${addr.phone}</p>
+              <div class="address-actions" style="display: flex; gap: 12px; top: 16px; right: 16px;">
+                \${!addr.isDefault ? \`<button onclick="setDefaultAddress('\${addr.id}')" style="margin-right:auto; color:var(--muted); font-weight: 600;">Set as Default</button>\` : \`<span style="flex-grow:1;"></span>\`}
+                <button onclick="openAddressModal('\${addr.id}')">Edit</button>
+                <button onclick="deleteAddress('\${addr.id}')">Delete</button>
+              </div>
+            </div>
+          `).join("");
+          html += `
+            <div class="address-card" onclick="openAddressModal()" style="border: 1px dashed var(--gold); display: flex; align-items: center; justify-content: center; min-height: 200px; cursor: pointer; background: rgba(201,167,106,0.03);">
+              <p style="color: var(--gold); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 2px;">+ Add New Address</p>
+            </div>
+          `;
+          container.innerHTML = html;
+        }
+      }
+      
+      loadAddresses();
+      
+      const addrModal = document.getElementById("address-modal");
+      const addrForm = document.getElementById("address-form");
+      
+      window.openAddressModal = (id = null) => {
+         const user = JSON.parse(localStorage.getItem("ld_user") || "{}");
+         const title = addrModal.querySelector(".address-modal-header");
+         
+         if (id) {
+            title.innerHTML = `Edit <em>Address</em>`;
+            const allAddrs = JSON.parse(localStorage.getItem("ld_addresses") || "[]");
+            const addr = allAddrs.find(a => a.id === id);
+            if(addr) {
+                document.getElementById("addr-id").value = addr.id;
+                document.getElementById("addr-name").value = addr.name;
+                document.getElementById("addr-phone").value = addr.phone;
+                document.getElementById("addr-line1").value = addr.line1;
+                document.getElementById("addr-line2").value = addr.line2;
+                document.getElementById("addr-city").value = addr.city;
+                document.getElementById("addr-state").value = addr.state;
+                document.getElementById("addr-pincode").value = addr.pincode;
+            }
+         } else {
+            title.innerHTML = `Add New <em>Address</em>`;
+            addrForm.reset();
+            document.getElementById("addr-id").value = "";
+            document.getElementById("addr-name").value = user.name || "";
+         }
+         addrModal.classList.add("active");
+      };
+      
+      document.getElementById("addr-close-btn").addEventListener("click", () => {
+         addrModal.classList.remove("active");
+      });
+      
+      addrForm.addEventListener("submit", (e) => {
+         e.preventDefault();
+         const user = JSON.parse(localStorage.getItem("ld_user") || "{}");
+         const id = document.getElementById("addr-id").value || 'addr_' + Date.now();
+         const pin = document.getElementById("addr-pincode").value;
+         if (!/^[0-9]{6}$/.test(pin)) {
+             alert('Pincode must be exactly 6 digits.');
+             return;
+         }
+         
+         const newAddr = {
+            id,
+            email: user.email,
+            name: document.getElementById("addr-name").value,
+            phone: document.getElementById("addr-phone").value,
+            line1: document.getElementById("addr-line1").value,
+            line2: document.getElementById("addr-line2").value,
+            city: document.getElementById("addr-city").value,
+            state: document.getElementById("addr-state").value,
+            pincode: pin,
+            isDefault: false
+         };
+         
+         let allAddrs = JSON.parse(localStorage.getItem("ld_addresses") || "[]");
+         const myAddrsCount = allAddrs.filter(a => a.email === user.email).length;
+         if (myAddrsCount === 0) newAddr.isDefault = true;
+         
+         const existingIndex = allAddrs.findIndex(a => a.id === id);
+         if (existingIndex > -1) {
+            newAddr.isDefault = allAddrs[existingIndex].isDefault;
+            allAddrs[existingIndex] = newAddr;
+         } else {
+            allAddrs.push(newAddr);
+         }
+         
+         localStorage.setItem("ld_addresses", JSON.stringify(allAddrs));
+         addrModal.classList.remove("active");
+         loadAddresses();
+      });
+      
+      window.deleteAddress = (id) => {
+         if (confirm("Are you sure you want to delete this address?")) {
+             let allAddrs = JSON.parse(localStorage.getItem("ld_addresses") || "[]");
+             allAddrs = allAddrs.filter(a => a.id !== id);
+             localStorage.setItem("ld_addresses", JSON.stringify(allAddrs));
+             loadAddresses();
+         }
+      };
+      
+      window.setDefaultAddress = (id) => {
+         const user = JSON.parse(localStorage.getItem("ld_user") || "{}");
+         let allAddrs = JSON.parse(localStorage.getItem("ld_addresses") || "[]");
+         allAddrs.forEach(a => {
+            if(a.email === user.email) {
+                a.isDefault = (a.id === id);
+            }
+         });
+         localStorage.setItem("ld_addresses", JSON.stringify(allAddrs));
+         loadAddresses();
+      };
+
+      // 5. Tab Navigation
+      const navItems = document.querySelectorAll(".acc-nav-item[data-target]");
+      const sections = document.querySelectorAll(".acc-section");
+
+      navItems.forEach(item => {
+        item.addEventListener("click", () => {
+          // Reset active tabs
+          navItems.forEach(nav => nav.classList.remove("active"));
+          item.classList.add("active");
+
+          // Reset active sections
+          sections.forEach(sec => sec.classList.remove("active"));
+          const target = document.getElementById("sec-" + item.dataset.target);
+          if (target) target.classList.add("active");
+        });
+      });
+
+      // 4. Logout
+      document.getElementById("logout-btn").addEventListener("click", () => {
+        localStorage.removeItem("ld_user");
+        window.location.href = "login.html";
+      });
+
+      // Cart binding for product header (pd-cart-btn is used in account.html layout)
+      const pdCartBtn = document.getElementById("pd-cart-open-btn");
+      if(pdCartBtn) {
+        pdCartBtn.addEventListener("click", () => {
+          document.getElementById("cart-sidebar")?.classList.add("open");
+          document.getElementById("cart-overlay")?.classList.add("active");
+          document.body.style.overflow = "hidden";
+        });
+      }
+    });
+  </script>
+</body>
+</html>

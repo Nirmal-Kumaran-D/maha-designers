@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Register — Lakme Designers</title>
+  <meta name="description" content="Login or register an account at Lakme Designers to access your saved items and secure your checkout.">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+
+  <!-- Minimal Header for Auth Pages -->
+  <nav style="border-bottom: 1px solid rgba(0,0,0,0.05); padding: 0 40px; display: flex; align-items: center; justify-content: center; background: white;">
+    <a href="index.html" class="logo" style="color: var(--deep); padding: 22px 0;">Lakme <span style="color: var(--gold);">Designers</span></a>
+  </nav>
+
+  <!-- Login/Register Main Content -->
+  <main class="auth-main">
+    <div class="auth-bg-ornament"></div>
+    
+    <div class="auth-box">
+      <div class="auth-header">
+        <h1 class="auth-title">Welcome <em>Back</em></h1>
+        <p class="auth-desc">Enter your details below to access your account</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login">Login</div>
+        <div class="auth-tab" id="tab-register">Register</div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-login" class="auth-form active">
+        <div class="auth-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" required placeholder="you@example.com">
+        </div>
+        <div class="auth-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="auth-btn">Log In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="form-register" class="auth-form">
+        <div class="auth-group">
+          <label for="reg-name">Username</label>
+          <input type="text" id="reg-name" required placeholder="priya_sharma">
+          <span id="reg-name-err" style="color:#d93025; font-size:12px; display:block; margin-top:4px; min-height:14px;"></span>
+        </div>
+        <div class="auth-group">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" required placeholder="you@example.com">
+        </div>
+        <div class="auth-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" required placeholder="••••••••">
+          <span id="reg-pwd-err" style="color:#d93025; font-size:12px; display:block; margin-top:4px; min-height:14px;"></span>
+        </div>
+        <button type="submit" class="auth-btn">Create Account</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // If already logged in, redirect to account
+      if (localStorage.getItem("ld_user")) {
+        window.location.href = "account.html";
+        return;
+      }
+
+      // Tab Switching
+      const tabLogin = document.getElementById("tab-login");
+      const tabRegister = document.getElementById("tab-register");
+      const formLogin = document.getElementById("form-login");
+      const formRegister = document.getElementById("form-register");
+
+      tabLogin.addEventListener("click", () => {
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        formLogin.classList.add("active");
+        formRegister.classList.remove("active");
+        document.querySelector(".auth-title").innerHTML = "Welcome <em>Back</em>";
+        document.querySelector(".auth-desc").textContent = "Enter your details below to access your account";
+      });
+
+      tabRegister.addEventListener("click", () => {
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        formRegister.classList.add("active");
+        formLogin.classList.remove("active");
+        document.querySelector(".auth-title").innerHTML = "Join <em>Us</em>";
+        document.querySelector(".auth-desc").textContent = "Create an account to track your orders and save items";
+      });
+
+      // Helper for Toast
+      function showAuthToast(msg, isError) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.style.background = isError ? "#d93025" : "var(--gold)";
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      // Login Submission
+      formLogin.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value;
+        const password = document.getElementById("login-password").value;
+        
+        let users = JSON.parse(localStorage.getItem("ld_users") || "[]");
+        const foundUser = users.find(u => u.email === email);
+
+        if (!foundUser) {
+           showAuthToast("No account found with this email", true);
+           return;
+        }
+
+        if (foundUser.password !== password) {
+           showAuthToast("Incorrect password", true);
+           return;
+        }
+        
+        // Save session
+        localStorage.setItem("ld_user", JSON.stringify(foundUser));
+        window.location.href = "account.html";
+      });
+
+      // Register live validation
+      const regName = document.getElementById("reg-name");
+      const regNameErr = document.getElementById("reg-name-err");
+      const regPwd = document.getElementById("reg-password");
+      const regPwdErr = document.getElementById("reg-pwd-err");
+      
+      regName.addEventListener("input", () => {
+         const val = regName.value;
+         if (val.length < 3) {
+            regNameErr.textContent = "Minimum 3 characters required.";
+         } else if (/[^a-zA-Z0-9_]/.test(val)) {
+            regNameErr.textContent = "Only letters, numbers, and underscores allowed.";
+         } else {
+            regNameErr.textContent = "";
+         }
+      });
+
+      regPwd.addEventListener("input", () => {
+         const val = regPwd.value;
+         if (val.length < 8) {
+            regPwdErr.textContent = "Minimum 8 characters.";
+         } else if (!/[0-9]/.test(val)) {
+            regPwdErr.textContent = "Must contain at least one number.";
+         } else if (!/[A-Z]/.test(val)) {
+            regPwdErr.textContent = "Must contain at least one uppercase letter.";
+         } else {
+            regPwdErr.textContent = "";
+         }
+      });
+
+      // Register Submission
+      formRegister.addEventListener("submit", (e) => {
+        e.preventDefault();
+        // Re-run validation checks before submitting
+        regName.dispatchEvent(new Event("input"));
+        regPwd.dispatchEvent(new Event("input"));
+        
+        if (regNameErr.textContent !== "" || regPwdErr.textContent !== "") {
+           return; // Invalid fields
+        }
+
+        const name = regName.value;
+        const email = document.getElementById("reg-email").value;
+        const password = regPwd.value;
+        
+        let users = JSON.parse(localStorage.getItem("ld_users") || "[]");
+        if(users.find(u => u.email === email)) {
+           showAuthToast("Email already registered", true);
+           return;
+        }
+
+        const newUser = { name, email, password };
+        users.push(newUser);
+        localStorage.setItem("ld_users", JSON.stringify(users));
+
+        // Save session
+        localStorage.setItem("ld_user", JSON.stringify(newUser));
+        window.location.href = "account.html";
+      });
+    });
+  </script>
+</body>
+</html>

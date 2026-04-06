@@ -1,0 +1,39 @@
+# ============================================================
+#  robots.txt — Lakme Designers
+#  https://www.lakmedesigners.in
+#
+#  Controls how search engine crawlers access this website.
+#  Learn more: https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt
+# ============================================================
+
+# --------------------
+#  Allow all crawlers
+# --------------------
+User-agent: *
+Allow: /
+
+# --------------------
+#  Block private pages
+# --------------------
+# Checkout should not be indexed (personal data / dynamic)
+Disallow: /checkout.html
+
+# Block any admin or backend paths if added in future
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard/
+
+# Block query-string-only URLs that duplicate content
+Disallow: /*?*fbclid=
+Disallow: /*?*gclid=
+Disallow: /*?*utm_
+
+# --------------------
+#  Crawl-delay (optional, be gentle on your server)
+# --------------------
+Crawl-delay: 1
+
+# --------------------
+#  Sitemap location
+# --------------------
+Sitemap: https://www.lakmedesigners.in/sitemap.xml

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist — Lakme Designers</title>
+  <meta name="description" content="View your saved items at Lakme Designers.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Authentication Guard
+    if (!localStorage.getItem("ld_user")) {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body class="account-page">
+
+  <!-- Sticky Topbar -->
+  <header class="pd-topbar">
+    <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+    <div class="pd-topbar-actions">
+      <a href="index.html">← Shop</a>
+      <a href="wishlist.html" style="margin-right: 5px; color: var(--gold);">♡ Wishlist</a>
+      <a href="account.html" id="topbar-account-link">Account</a>
+      <button class="pd-cart-btn" id="pd-cart-open-btn">🛍 Cart <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main style="max-width: 1280px; margin: 0 auto; padding: 60px 40px; min-height: calc(100vh - 200px);">
+    <div class="acc-header" style="text-align: center; margin-bottom: 48px;">
+      <h1 class="acc-title">My <em>Wishlist</em></h1>
+      <p class="acc-subtitle">Your saved items, ready whenever you are.</p>
+    </div>
+
+    <!-- Empty State -->
+    <div class="checkout-empty" id="wishlist-empty" style="display:none; margin: 0 auto;">
+      <div class="checkout-empty-icon" style="color: var(--gold); opacity: 1;">♡</div>
+      <h2>Your wishlist is empty</h2>
+      <p>Save items you love and they will appear here.</p>
+      <a href="index.html" class="btn-primary" style="display:inline-block">Continue Shopping</a>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="wishlist-grid"></div>
+  </main>
+
+  <!-- Shared Cart Sidebar UI -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping Cart">
+    <div class="cart-sidebar-header">
+        <h2 class="cart-sidebar-title">Your Cart <span id="cart-count-sidebar">0</span></h2>
+        <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+        <div class="cart-empty" id="cart-empty">
+            <div class="cart-empty-icon">🛍</div>
+            <p>Your cart is empty</p>
+            <span>Add beautiful dresses to get started</span>
+        </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <p class="cart-shipping-note">🚚 Free shipping on orders above ₹2,999</p>
+        <a href="checkout.html" class="cart-checkout-btn">Proceed to Checkout →</a>
+        <button class="cart-clear-btn" id="cart-clear-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Wishlist Rendering Script (Must load before script.js) -->
+  <script>
+    const CATALOG = [
+      { id: "dd692", name: "DD692 — Manisha Premium Slit Anarkali with Skirt", category: "Anarkali", price: 5850, originalPrice: 7500, discount: 22, emoji: "🪷" },
+      { id: "dd831", name: "DD831 — Pradhanya Premium Designer Drapewear", category: "Drapewear", price: 8000, originalPrice: null, discount: null, emoji: "🌸" },
+      { id: "dd803", name: "DD803 — Tanaira Premium Designer Drape Wear", category: "Drapewear", price: 9650, originalPrice: 11000, discount: 12, emoji: "🌺" },
+      { id: "dd555", name: "DD555 — Aashmika Violet Designer Lehanga", category: "Lehanga", price: 5500, originalPrice: null, discount: null, emoji: "💜" },
+      { id: "dd940", name: "DD940 — Hridaya Premium Designer Anarkali", category: "Anarkali", price: 7850, originalPrice: null, discount: null, emoji: "🌷" },
+      { id: "dd939", name: "DD939 — Srishti Premium Tissue Lehanga", category: "Lehanga", price: 8500, originalPrice: null, discount: null, emoji: "🎀" },
+      { id: "dd938", name: "DD938 — Shivanya Premium Designer Drapewear", category: "Drapewear", price: 7550, originalPrice: null, discount: null, emoji: "🌊" },
+      { id: "dd937", name: "DD937 — Priya Series Premium Organza Butti 3-in-1", category: "Anarkali", price: 7850, originalPrice: null, discount: null, emoji: "🪬" }
+    ];
+
+    const wishlistIds = JSON.parse(localStorage.getItem("ld_wishlist") || "[]");
+    const grid = document.getElementById("wishlist-grid");
+    const emptyState = document.getElementById("wishlist-empty");
+
+    if (wishlistIds.length === 0) {
+      emptyState.style.display = "block";
+    } else {
+      wishlistIds.forEach(id => {
+        const product = CATALOG.find(p => p.id === id);
+        if (product) {
+          const card = document.createElement("div");
+          card.className = "product-card";
+          card.dataset.id = product.id;
+          card.dataset.name = product.name;
+          card.dataset.price = product.price;
+          card.dataset.emoji = product.emoji;
+          card.dataset.category = product.category.toLowerCase();
+          
+          let priceHTML = `<span class="price-current">₹${product.price.toLocaleString("en-IN")}</span>`;
+          if (product.originalPrice) {
+            priceHTML += ` <span class="price-original">₹${product.originalPrice.toLocaleString("en-IN")}</span>`;
+          }
+
+          let badgeHTML = product.discount ? `<div class="product-badge">${product.discount}% OFF</div>` : '';
+
+          card.innerHTML = `
+            <div class="product-img">
+              <div class="product-img-placeholder">${product.emoji}<span>${product.name.split(" ")[2]} Series</span></div>
+              ${badgeHTML}
+              <div class="product-wishlist wishlisted" title="Remove from Wishlist">♥</div>
+              <div class="product-add">Add to Cart</div>
+            </div>
+            <div class="product-info">
+              <p class="pd-category-tag" style="margin-bottom: 4px; border:none; display:block;">${product.category}</p>
+              <p class="product-name">${product.name}</p>
+              <div class="product-price">${priceHTML}</div>
+            </div>
+          `;
+          
+          // Re-implement remove functionality (since script.js bindings toggle it, this will strictly remove it here as wishlist)
+          card.querySelector(".product-wishlist").addEventListener("click", function(e) {
+             e.stopPropagation();
+             let wlist = JSON.parse(localStorage.getItem("ld_wishlist") || "[]");
+             wlist = wlist.filter(w => w !== product.id);
+             localStorage.setItem("ld_wishlist", JSON.stringify(wlist));
+             
+             // Remove from DOM with animation
+             card.style.transition = "opacity 0.3s, transform 0.3s";
+             card.style.opacity = "0";
+             card.style.transform = "scale(0.9)";
+             setTimeout(() => {
+                 card.remove();
+                 if (wlist.length === 0) {
+                     emptyState.style.animation = "heroFadeIn 0.5s ease both";
+                     emptyState.style.display = "block";
+                 }
+                 // Optional: Trigger custom toast directly since the main script might not expose it
+                 const t = document.getElementById("toast");
+                 t.textContent = "♡ Removed from wishlist";
+                 t.classList.add("show");
+                 setTimeout(() => t.classList.remove("show"), 2800);
+             }, 300);
+          });
+
+          grid.appendChild(card);
+        }
+      });
+    }
+  </script>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+        <p class="footer-desc" style="color:rgba(255,255,255,0.7)">Premium ethnic wear for the modern Indian woman. Crafted with love, delivered with care — Anarkalis, Lehengas, Kurtis & more.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="return-policy.html">Return Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms & Conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Lakme Designers. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Load main script.js last so it attaches cart buttons to the dynamically created wishlist cards -->
+  <script src="js/script.js"></script>
+</body>
+</html>

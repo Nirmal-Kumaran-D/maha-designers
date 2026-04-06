@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found — Lakme Designers</title>
+  <meta name="description" content="The page you are looking for got lost in the fabric. Return to Lakme Designers.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <style>
+    .page-404 {
+      background: var(--deep);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .error-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 40px;
+    }
+    .error-404 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(120px, 15vw, 220px);
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 10px 40px rgba(201,167,106, 0.2);
+      letter-spacing: 5px;
+      margin-bottom: 10px;
+    }
+    .error-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      color: white;
+      margin-bottom: 16px;
+      z-index: 2;
+      position: relative;
+    }
+    .error-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .error-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.5px;
+      max-width: 440px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+      z-index: 2;
+      position: relative;
+    }
+    
+    /* Elegant fabric/mandala SVG background animation */
+    .fabric-weave {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 100vh;
+      transform: translate(-50%, -50%);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 1;
+      animation: slowPulse 8s ease-in-out infinite alternate;
+    }
+    .fabric-weave svg {
+      width: 100%;
+      height: 100%;
+      animation: slowSpins 60s linear infinite;
+    }
+    @keyframes slowSpins {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes slowPulse {
+      0% { opacity: 0.1; transform: translate(-50%, -50%) scale(0.95); }
+      100% { opacity: 0.2; transform: translate(-50%, -50%) scale(1.05); }
+    }
+    
+    .error-actions {
+      display: flex;
+      gap: 16px;
+      z-index: 2;
+      position: relative;
+    }
+  </style>
+</head>
+<body class="page-404">
+
+  <!-- Sticky Topbar -->
+  <header class="pd-topbar">
+    <a href="index.html" class="logo">Lakme <span>Designers</span></a>
+    <div class="pd-topbar-actions">
+      <a href="index.html">← Shop</a>
+      <a href="account.html" id="topbar-account-link">Account</a>
+      <button class="pd-cart-btn" id="pd-cart-open-btn">🛍 Cart <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <!-- Error Layout -->
+  <main class="error-main">
+    
+    <!-- Decorative Fabric Weave SVG -->
+    <div class="fabric-weave">
+      <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="var(--gold)" stroke-width="0.8">
+          <ellipse cx="400" cy="400" rx="350" ry="80" transform="rotate(0 400 400)"></ellipse>
+          <ellipse cx="400" cy="400" rx="350" ry="80" transform="rotate(45 400 400)"></ellipse>
+          <ellipse cx="400" cy="400" rx="350" ry="80" transform="rotate(90 400 400)"></ellipse>
+          <ellipse cx="400" cy="400" rx="350" ry="80" transform="rotate(135 400 400)"></ellipse>
+          <circle cx="400" cy="400" r="250" stroke-dasharray="2 6"></circle>
+          <circle cx="400" cy="400" r="150"></circle>
+        </g>
+      </svg>
+    </div>
+
+    <div class="error-404">404</div>
+    <h1 class="error-title">Lost in the <em>Fabric</em></h1>
+    <p class="error-desc">It seems this thread has unraveled. The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+    
+    <div class="error-actions">
+      <a href="index.html" class="btn-primary">Go Home</a>
+      <a href="index.html#catalogue" class="btn-outline" style="color: white; border-color: rgba(255,255,255,0.3);">View Collections</a>
+    </div>
+  </main>
+
+  <!-- Shared Cart Sidebar UI -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping Cart">
+    <div class="cart-sidebar-header">
+        <h2 class="cart-sidebar-title">Your Cart <span id="cart-count-sidebar">0</span></h2>
+        <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+        <div class="cart-empty" id="cart-empty">
+            <div class="cart-empty-icon">🛍</div>
+            <p>Your cart is empty</p>
+            <span>Add beautiful dresses to get started</span>
+        </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-subtotal"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <p class="cart-shipping-note">🚚 Free shipping on orders above ₹2,999</p>
+        <a href="checkout.html" class="cart-checkout-btn">Proceed to Checkout →</a>
+        <button class="cart-clear-btn" id="cart-clear-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Auth link dynamic update
+      const accountLink = document.getElementById("topbar-account-link");
+      if (localStorage.getItem("ld_user") && accountLink) {
+        accountLink.textContent = "My Account";
+      }
+
+      // Cart binding for product header (pd-cart-btn is used in 404.html layout)
+      const pdCartBtn = document.getElementById("pd-cart-open-btn");
+      if(pdCartBtn) {
+        pdCartBtn.addEventListener("click", () => {
+          document.getElementById("cart-sidebar")?.classList.add("open");
+          document.getElementById("cart-overlay")?.classList.add("active");
+          document.body.style.overflow = "hidden";
+        });
+      }
+    });
+  </script>
+</body>
+</html>
